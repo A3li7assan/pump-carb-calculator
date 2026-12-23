@@ -1,0 +1,19 @@
+{
+  "name": "حاسبة كارب المضخة — Pump Carb Calculator",
+  "short_name": "كارب المضخة",
+  "description": "حاسبة الكارب الصحيح لمضخات الأنسولين لمرضى السكري من النوع الأول مع دليل الأطعمة ومواعيد تغيير السنسر والتشريبة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f9fc",
+  "theme_color": "#0f766e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
