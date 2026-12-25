@@ -258,14 +258,14 @@
       <div class="grid grid-cols-2 gap-3">
 
         <!-- Card 1: Pump Calculator -->
-        <button type="button" onclick="navigate('calc-hub')" class="card-interactive bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 text-align-start flex flex-col justify-between gap-3 soft-shadow">
+        <button type="button" onclick="navigate('calc-meal')" class="card-interactive bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 text-align-start flex flex-col justify-between gap-3 soft-shadow">
           <div class="flex items-start justify-between gap-2">
             <img src="./images/pump_calc.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-[var(--border)]" />
             <span class="px-2 py-0.5 rounded-lg tint-primary text-xs font-bold num" id="card-icr-badge">1:10</span>
           </div>
           <div>
             <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]" data-i18n="secCalcTitle">حاسبة المضخة</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secCalcDesc">الوجبة بالوزن، جرعة الأنسولين، والتصحيح</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secCalcDesc">اختر الطعام ووزنه واحصل على رقم المضخة فوراً</p>
           </div>
         </button>
 
@@ -273,11 +273,11 @@
         <button type="button" onclick="navigate('food-hub')" class="card-interactive bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 text-align-start flex flex-col justify-between gap-3 soft-shadow">
           <div class="flex items-start justify-between gap-2">
             <img src="./images/foods_guide.jpg" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-[var(--border)]" />
-            <span class="px-2 py-0.5 rounded-lg tint-amber text-xs font-bold num" id="card-foods-badge">55+</span>
+            <span class="px-2 py-0.5 rounded-lg tint-amber text-xs font-bold num" id="card-foods-badge">145+</span>
           </div>
           <div>
             <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]" data-i18n="secFoodTitle">الأطعمة والوجبات</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secFoodDesc">الشيبس، الشوكولاتة، العصائر، والبطاقة</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secFoodDesc">فواكه، نشويات، كندر، آيس كريم، ومطاعم</p>
           </div>
         </button>
 
@@ -366,6 +366,13 @@
 
     <!-- ==================== VIEW 1B: MEAL FOOD + WEIGHT -> CARBS & INSULIN CALCULATOR ==================== -->
     <section id="view-calc-meal" class="hidden fade-in space-y-4">
+      <!-- 1-Tap Calculator Mode Switcher -->
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs soft-shadow">
+        <button type="button" onclick="navigate('calc-meal')" class="py-2 px-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold" data-i18n="tabCalcMeal">🍽️ بالنوع والوزن</button>
+        <button type="button" onclick="navigate('calc-quick')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcQuick">⚡ كارب جاهز</button>
+        <button type="button" onclick="navigate('calc-correction')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcCorr">🩸 تصحيح السكر</button>
+      </div>
+
       <!-- Switch banner if user has items in Meal Portion while previewing a single food -->
       <div id="meal-plate-switch-bar" class="hidden px-3.5 py-2.5 rounded-2xl tint-amber border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
         <span id="meal-plate-switch-text" class="font-semibold"></span>
@@ -395,13 +402,16 @@
 
         <div class="grid grid-cols-2 gap-2 text-xs">
           <button type="button" id="btn-meal-src-list" onclick="setMealInputMode('list')" class="py-2 px-3 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold transition-colors" data-i18n="mealSrcList">من قائمة الأطعمة</button>
-          <button type="button" id="btn-meal-src-manual" onclick="setMealInputMode('manual')" class="py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold transition-colors" data-i18n="mealSrcManual">إدخال يدوي (لكل 100 جم)</button>
+          <button type="button" id="btn-meal-src-manual" onclick="setMealInputMode('manual')" class="py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold transition-colors" data-i18n="mealSrcManual">إدخال يدوي (نسبة الميزان)</button>
         </div>
 
         <!-- Food List Picker -->
         <div id="meal-src-list-wrap" class="space-y-2.5">
+          <!-- Category Quick Filter Pills -->
+          <div id="meal-cat-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
           <div class="relative">
-            <input id="meal-food-filter" type="text" oninput="populateMealFoodSelect()" placeholder="ابحث عن طعام... (أرز، كبسة، شيبس عمان، سنيكرز، سنتوب...)"
+            <input id="meal-food-filter" type="text" oninput="populateMealFoodSelect()" placeholder="ابحث عن طعام... (تفاح، أرز، مجبوس، دونات، كندر، بينك بيري، تكساس، حلوى بحرينية...)"
               class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
           </div>
           <select id="meal-food-select" onchange="onMealFoodSelectChange()"
@@ -409,24 +419,40 @@
           <div id="meal-food-meta" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-1.5"></div>
         </div>
 
-        <!-- Manual per 100g Inputs -->
-        <div id="meal-src-manual-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <label for="meal-manual-name" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="mealManualNameLbl">اسم الطعام (اختياري)</label>
-            <input id="meal-manual-name" type="text" oninput="calculateMeal()" placeholder="مثلاً: بسكويت / معكرونة"
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm font-semibold focus:outline-none focus:border-[var(--primary)]" />
+        <!-- Manual per 100g Inputs + Clinical Quick Scale Rules -->
+        <div id="meal-src-manual-wrap" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="meal-manual-name" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="mealManualNameLbl">اسم الطعام (اختياري)</label>
+              <input id="meal-manual-name" type="text" oninput="calculateMeal()" placeholder="مثلاً: بسكويت / معكرونة"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm font-semibold focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label for="meal-manual-carbs100" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="lblCarbsPer100">الكارب لكل 100 جم (النسبة %)</label>
+              <input id="meal-manual-carbs100" type="number" inputmode="decimal" min="0" max="100" step="1" value="30" oninput="calculateMeal()"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-bold num focus:outline-none focus:border-[var(--primary)]" />
+            </div>
           </div>
-          <div class="space-y-1">
-            <label for="meal-manual-carbs100" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="lblCarbsPer100">الكارب لكل 100 جم</label>
-            <input id="meal-manual-carbs100" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="28" oninput="calculateMeal()"
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-bold num focus:outline-none focus:border-[var(--primary)]" />
+          <!-- Quick Scale Percentage Presets from User's Medical Chart -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="quickScaleRuleTitle">قاعدة الميزان السريعة (اضغط لتعبئة النسبة تلقائياً):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+              <button type="button" onclick="applyQuickScalePct(10)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">10% (×0.10)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule10">توت / فراولة / جح</div></button>
+              <button type="button" onclick="applyQuickScalePct(15)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">15% (×0.15)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule15">تفاح / برتقال / كمثرى</div></button>
+              <button type="button" onclick="applyQuickScalePct(25)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">25% (×0.25)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule25">موز / عنب / مانجو</div></button>
+              <button type="button" onclick="applyQuickScalePct(30)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">30% (×0.30)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule30">أرز / مكرونة / بيتزا</div></button>
+              <button type="button" onclick="applyQuickScalePct(50)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">50% (×0.50)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule50">خبز / دونات / كيك</div></button>
+              <button type="button" onclick="applyQuickScalePct(60)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">60% (×0.60)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule60">دونات شوكولاتة</div></button>
+              <button type="button" onclick="applyQuickScalePct(70)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">70% (×0.70)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule70">كوكيز / براونيز / صوص</div></button>
+              <button type="button" onclick="applyQuickScalePct(100)" class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-align-start transition-colors"><div class="font-bold text-[var(--primary)] num">100% (×1.0)</div><div class="text-[11px] text-[var(--muted-foreground)] truncate" data-i18n="qRule100">حلاوة جيلي / كاندي</div></button>
+            </div>
           </div>
         </div>
 
         <!-- Step 2: Weight in Grams / ml -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <label for="meal-food-weight" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblStep2Weight">2. وزن الطعام (جرام / مل)</label>
+            <label for="meal-food-weight" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblStep2Weight">2. وزن الطعام على الميزان (جرام / مل)</label>
             <span id="meal-item-preview" class="text-xs font-bold text-[var(--primary)] num">42 جم كارب</span>
           </div>
           <div class="flex items-center gap-2">
@@ -440,8 +466,12 @@
               <button type="button" onclick="setMealWeightMultiplier(0.5)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num">×0.5</button>
               <button type="button" onclick="setMealWeightMultiplier(1)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num" data-i18n="stdServingBtn">حصة 1×</button>
               <button type="button" onclick="setMealWeightMultiplier(2)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num">×2</button>
+              <button type="button" onclick="setMealWeightMultiplier(3)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num">×3</button>
             </div>
             <button type="button" onclick="addCurrentFoodToMeal()" class="px-3.5 py-1.5 rounded-xl tint-primary border border-[var(--border)] text-xs font-bold hover:opacity-90" data-i18n="addThisToMealBtn">+ أضف الصنف لوجبتك</button>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] text-[11px] text-[var(--muted-foreground)]" data-i18n="scaleTipText">
+            ⚖️ طريقة الميزان: ضع الطبق فارغاً على الميزان الرقمي ← صفّر الوزن (Tare) ← أضف الطعام وأدخل وزنه هنا.
           </div>
         </div>
 
@@ -494,7 +524,7 @@
         </div>
       </div>
 
-      <!-- Hero Dual Result Card: Insulin Dose + Carbs to Enter in Pump -->
+      <!-- Hero Dual Result Card: Carbs to Enter in Pump + Required Insulin Dose -->
       <div class="hero-surface border rounded-3xl p-5 space-y-4 soft-shadow">
         <div class="text-center">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full tint-primary text-xs font-bold">
@@ -505,25 +535,25 @@
 
         <!-- 2 Prominent Clinical Output Boxes -->
         <div class="grid grid-cols-2 gap-3">
-          <!-- Primary: Required Insulin Dose -->
+          <!-- Box 1: Carbs to Enter in Pump -->
           <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] text-center space-y-1">
-            <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="requiredInsulinTitle">جرعة الأنسولين</div>
-            <div class="flex items-baseline justify-center gap-1">
-              <span id="meal-res-units" class="text-3xl sm:text-4xl font-bold text-[var(--primary)] num">4.20</span>
-            </div>
-            <div class="text-xs font-bold text-[var(--foreground)]" data-i18n="insulinUnitsFull">وحدة أنسولين</div>
-          </div>
-
-          <!-- Secondary: Real Carbs for Bolus Wizard / AID Pump -->
-          <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-1">
             <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="enterCarbsInPumpTitle">الكارب المُدخل في المضخة</div>
             <div class="flex items-baseline justify-center gap-1">
-              <span id="meal-res-carbs" class="text-3xl sm:text-4xl font-bold text-[var(--foreground)] num">42</span>
+              <span id="meal-res-carbs" class="text-3xl sm:text-4xl font-bold text-[var(--primary)] num">42</span>
             </div>
-            <div class="text-xs font-bold text-[var(--muted-foreground)]">
+            <div class="text-xs font-bold text-[var(--foreground)]">
               <span data-i18n="gramsCarb">جرام كارب</span>
-              (<span id="meal-res-carbs-exact" class="num">42.0</span>)
+              <span class="text-[var(--muted-foreground)]">(<span id="meal-res-carbs-exact" class="num">42.0</span>)</span>
             </div>
+          </div>
+
+          <!-- Box 2: Required Insulin Dose -->
+          <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] text-center space-y-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="requiredInsulinTitle">جرعة الأنسولين</div>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="meal-res-units" class="text-3xl sm:text-4xl font-bold text-[var(--foreground)] num">4.20</span>
+            </div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="insulinUnitsFull">وحدة أنسولين</div>
           </div>
         </div>
 
@@ -546,8 +576,8 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyDoseBtn">نسخ الجرعة</button>
-          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyDoseBtn">نسخ الجرعة</button>
           <button type="button" onclick="saveLastToLog()" class="py-3 px-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
         </div>
       </div>
@@ -555,6 +585,12 @@
 
     <!-- ==================== VIEW 1C: QUICK CARBS -> INSULIN CALCULATOR ==================== -->
     <section id="view-calc-quick" class="hidden fade-in space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs soft-shadow">
+        <button type="button" onclick="navigate('calc-meal')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcMeal">🍽️ بالنوع والوزن</button>
+        <button type="button" onclick="navigate('calc-quick')" class="py-2 px-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold" data-i18n="tabCalcQuick">⚡ كارب جاهز</button>
+        <button type="button" onclick="navigate('calc-correction')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcCorr">🩸 تصحيح السكر</button>
+      </div>
+
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-5 space-y-4 soft-shadow">
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
@@ -603,8 +639,8 @@
           <span id="quick-formula" class="font-bold"></span>
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyDoseBtn">نسخ الجرعة</button>
-          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyDoseBtn">نسخ الجرعة</button>
           <button type="button" onclick="saveLastToLog()" class="py-3 px-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
         </div>
       </div>
@@ -612,6 +648,12 @@
 
     <!-- ==================== VIEW 1D: BG CORRECTION CALCULATOR ==================== -->
     <section id="view-calc-correction" class="hidden fade-in space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs soft-shadow">
+        <button type="button" onclick="navigate('calc-meal')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcMeal">🍽️ بالنوع والوزن</button>
+        <button type="button" onclick="navigate('calc-quick')" class="py-2 px-2 rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" data-i18n="tabCalcQuick">⚡ كارب جاهز</button>
+        <button type="button" onclick="navigate('calc-correction')" class="py-2 px-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold" data-i18n="tabCalcCorr">🩸 تصحيح السكر</button>
+      </div>
+
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-5 space-y-4 soft-shadow">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="space-y-1.5">
@@ -1100,7 +1142,7 @@
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span data-i18n="navHome">الرئيسية</span>
       </button>
-      <button id="bnav-calc" type="button" onclick="navigate('calc-hub')" class="py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors">
+      <button id="bnav-calc" type="button" onclick="navigate('calc-meal')" class="py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="16" x2="16" y2="16"/></svg>
         <span data-i18n="tabCalc">الحاسبة</span>
       </button>
@@ -1184,15 +1226,18 @@
         quickCalcCta: 'احسب جرعة وجبتك',
         nextChangeShort: 'أقرب تغيير',
         secCalcTitle: 'حاسبة المضخة',
-        secCalcDesc: 'الوجبة بالوزن، جرعة الأنسولين، والتصحيح',
+        secCalcDesc: 'اختر الطعام ووزنه واحصل على رقم المضخة فوراً',
         secFoodTitle: 'الأطعمة والوجبات',
-        secFoodDesc: 'الشيبس، الشوكولاتة، العصائر، والبطاقة',
+        secFoodDesc: 'فواكه، نشويات، كندر، آيس كريم، ومطاعم',
         secChangesTitle: 'مواعيد التغيير',
         secChangesDesc: 'تتبع السنسر والتشريبة والبود وتذكير التقويم',
         secProfileTitle: 'ملفي والتقرير',
         secProfileDesc: 'بياناتي، المضخة، المعاملات، وتقرير الطبيب',
         calcHubIntro: 'اختر نوع الحساب المطلوب — كل حاسبة في شاشة بسيطة ومستقلة',
         foodHubIntro: 'اختر الطريقة الأسهل لحساب كارب وجبتك',
+        tabCalcMeal: '🍽️ بالنوع والوزن',
+        tabCalcQuick: '⚡ كارب جاهز',
+        tabCalcCorr: '🩸 تصحيح السكر',
         modeMeal: 'حاسبة الوجبة والجرعة (بالنوع والوزن)',
         modeMealSub: 'اختر نوع الطعام وأدخل وزنه بالجرام لتحصل على الكارب وجرعة الأنسولين للمضخة',
         modeQuick: 'حاسبة سريعة (الكارب ← الأنسولين)',
@@ -1200,7 +1245,7 @@
         modeCorr: 'حاسبة تصحيح السكر',
         modeCorrSub: 'حساب جرعة التصحيح بعد خصم الأنسولين النشط (IOB) باستخدام بيانات ملفك',
         subCatalog: 'دليل الأطعمة والوجبات',
-        subCatalogDesc: 'الشيبس، الشوكولاتة، العصائر، والأكلات الخليجية بمقدار الكارب للمضخة',
+        subCatalogDesc: 'الفواكه، النشويات، الحلويات، الكندر، الآيس كريم، والمطاعم بمقدار الكارب للمضخة',
         subLabel: 'حاسبة البطاقة الغذائية',
         subLabelDesc: 'احسب الكارب الصافي من وزن الطعام والجدول الغذائي على العبوة',
         subFpu: 'حاسبة الدهون والبروتين (FPU)',
@@ -1220,11 +1265,21 @@
         lblStep1Food: '1. نوع الطعام',
         browseFoodsGuide: 'تصفّح دليل الأطعمة',
         mealSrcList: 'من قائمة الأطعمة',
-        mealSrcManual: 'إدخال يدوي (لكل 100 جم)',
+        mealSrcManual: 'إدخال يدوي (نسبة الميزان)',
         mealManualNameLbl: 'اسم الطعام (اختياري)',
-        lblStep2Weight: '2. وزن الطعام (جرام / مل)',
+        quickScaleRuleTitle: 'قاعدة الميزان السريعة (اضغط لتعبئة النسبة تلقائياً):',
+        qRule10: 'توت / فراولة / جح',
+        qRule15: 'تفاح / برتقال / كمثرى',
+        qRule25: 'موز / عنب / مانجو',
+        qRule30: 'أرز / مكرونة / بيتزا',
+        qRule50: 'خبز / دونات / كيك',
+        qRule60: 'دونات شوكولاتة',
+        qRule70: 'كوكيز / براونيز / صوص',
+        qRule100: 'حلاوة جيلي / كاندي',
+        lblStep2Weight: '2. وزن الطعام على الميزان (جرام / مل)',
         stdServingBtn: 'حصة 1×',
         addThisToMealBtn: '+ أضف الصنف لوجبتك',
+        scaleTipText: '⚖️ طريقة الميزان: ضع الطبق فارغاً على الميزان الرقمي ← صفّر الوزن (Tare) ← أضف الطعام وأدخل وزنه هنا.',
         lblStep3Icr: '3. معامل الكارب (جرام لكل وحدة أنسولين)',
         includeBgCorrectionLbl: 'إضافة قراءة السكر الحالية للتصحيح (اختياري)',
         mealResultForPump: 'نتيجة الوجبة لمضخة',
@@ -1327,8 +1382,8 @@
         phTdd: '40',
         phDoctor: 'د. أحمد / العيادة...',
         phEmergency: 'رقم التواصل',
-        phFoodSearch: 'ابحث... (ليز، شيبس عمان، كيت كات، سنيكرز، سنتوب، كبسة، تمر...)',
-        phMealFoodFilter: 'ابحث عن طعام... (أرز، كبسة، شيبس عمان، سنيكرز، سنتوب...)',
+        phFoodSearch: 'ابحث... (تفاح، أرز، دونات، كندر، بينك بيري، تكساس، حلوى بحرينية، سمبوسة...)',
+        phMealFoodFilter: 'ابحث عن طعام... (تفاح، أرز، مجبوس، دونات، كندر، بينك بيري، تكساس، حلوى...)',
         phMealManualName: 'مثلاً: بسكويت / معكرونة',
         phCfName: 'اسم صنف الطعام (مثلاً: رقائق ذرة)',
         phCfServing: 'وزن العبوة (جم/مل)',
@@ -1347,7 +1402,7 @@
         warnHighUnits: 'الجرعة مرتفعة (أكثر من 18 وحدة) — يُرجى مراجعة الأرقام قبل تأكيد الضخ.',
         warnLowBgMeal: 'تنبيه هبوط السكر: عالج الهبوط أولاً (15 جم كارب سريع) وأعد الفحص بعد 15 دقيقة قبل أخذ جرعة الأنسولين.',
         mealPlateSwitchMsg: (n) => `لديك ${n} صنف محفوظ في حصة الطعام`,
-        mealFoodMetaText: (c100, serv) => `الكارب: ${c100} جم / 100 جم • الحصة القياسية: ${serv} جم`,
+        mealFoodMetaText: (c100, serv, factor) => `معامل الميزان: ×${factor} (${c100} جم / 100 جم) • الحصة: ${serv} جم`,
         aidGuideText: (p, c, u) => `في مضخة ${p}: أدخل الكارب الحقيقي (${c} جم) في حاسبة الجرعة (Bolus Wizard) لتضخ المضخة جرعة الوجبة (${u} وحدة) مع مراعاة قراءة السنسر والأنسولين النشط تلقائياً.`,
         enterInPumpCard: 'يُدخل في المضخة:',
         calcNowBtn: 'احسب الآن',
@@ -1404,15 +1459,18 @@
         quickCalcCta: 'Calculate Meal Dose',
         nextChangeShort: 'Next Change',
         secCalcTitle: 'Pump Calculator',
-        secCalcDesc: 'Food & weight, insulin dose & correction',
+        secCalcDesc: 'Pick food & weight to get your pump number fast',
         secFoodTitle: 'Foods & Meals',
-        secFoodDesc: 'Chips, chocolates, juices & food labels',
+        secFoodDesc: 'Fruits, rice, Kinder, ice cream & restaurants',
         secChangesTitle: 'Change Reminders',
         secChangesDesc: 'Sensor, infusion set & pod timers',
         secProfileTitle: 'Profile & Report',
         secProfileDesc: 'Medical info, pump, ratios & PDF report',
         calcHubIntro: 'Choose the calculator you need — each on its own clean screen',
         foodHubIntro: 'Pick the easiest way to count your meal carbs',
+        tabCalcMeal: '🍽️ Food & Weight',
+        tabCalcQuick: '⚡ Known Carbs',
+        tabCalcCorr: '🩸 Correction',
         modeMeal: 'Meal & Dose Calculator (Food & Weight)',
         modeMealSub: 'Pick a food & enter weight in grams to get carbs & pump insulin dose',
         modeQuick: 'Quick Calculator (Carbs → Insulin)',
@@ -1420,7 +1478,7 @@
         modeCorr: 'BG Correction Check',
         modeCorrSub: 'Estimate correction dose minus IOB using your Profile settings',
         subCatalog: 'Foods & Snacks Guide',
-        subCatalogDesc: 'Popular chips, chocolates, juices & Gulf meals with pump carb counts',
+        subCatalogDesc: 'Fruits, starches, pastries, Kinder, ice cream & restaurants with pump carbs',
         subLabel: 'Nutrition Label Calculator',
         subLabelDesc: 'Calculate net carbs from scale weight and nutrition facts',
         subFpu: 'Fat & Protein (FPU)',
@@ -1440,11 +1498,21 @@
         lblStep1Food: '1. Food Type',
         browseFoodsGuide: 'Browse Foods Guide',
         mealSrcList: 'From Foods List',
-        mealSrcManual: 'Manual (per 100g)',
+        mealSrcManual: 'Manual (Scale %)',
         mealManualNameLbl: 'Food Name (optional)',
-        lblStep2Weight: '2. Food Weight (g / ml)',
+        quickScaleRuleTitle: 'Quick Scale Rule (tap to fill percentage):',
+        qRule10: 'Berries / Watermelon',
+        qRule15: 'Apple / Orange / Pear',
+        qRule25: 'Banana / Grapes / Mango',
+        qRule30: 'Rice / Pasta / Pizza',
+        qRule50: 'Bread / Donut / Cake',
+        qRule60: 'Chocolate Donut',
+        qRule70: 'Cookies / Brownies',
+        qRule100: 'Gummy Candy',
+        lblStep2Weight: '2. Food Weight on Scale (g / ml)',
         stdServingBtn: '1× Serving',
         addThisToMealBtn: '+ Add Item to Meal',
+        scaleTipText: '⚖️ Digital scale tip: Place empty plate on scale → zero it (Tare) → add food and enter its weight here.',
         lblStep3Icr: '3. Carb Ratio (g per 1 unit insulin)',
         includeBgCorrectionLbl: 'Add current blood glucose for correction (optional)',
         mealResultForPump: 'Meal Result for',
@@ -1547,8 +1615,8 @@
         phTdd: '40',
         phDoctor: 'Dr. Ahmed / Clinic...',
         phEmergency: 'Emergency phone',
-        phFoodSearch: 'Search... (Lay’s, Chips Oman, KitKat, Snickers, Suntop, Kabsa, Dates...)',
-        phMealFoodFilter: 'Search food... (Rice, Kabsa, Chips Oman, Snickers, Suntop...)',
+        phFoodSearch: 'Search... (Apple, Rice, Donut, Kinder, Pinkberry, Texas, Halwa, Samosa...)',
+        phMealFoodFilter: 'Search food... (Apple, Rice, Kabsa, Donut, Kinder, Pinkberry, Texas...)',
         phMealManualName: 'e.g. Biscuits / Pasta',
         phCfName: 'Food item name (e.g. Corn Chips)',
         phCfServing: 'Pack weight (g/ml)',
@@ -1567,7 +1635,7 @@
         warnHighUnits: 'Dose exceeds 18 units — please double-check before confirming.',
         warnLowBgMeal: 'Low BG warning: Treat hypoglycemia first (15g fast carbs) and re-check after 15 minutes before taking meal insulin.',
         mealPlateSwitchMsg: (n) => `You have ${n} item(s) in your Meal Portion`,
-        mealFoodMetaText: (c100, serv) => `Carbs: ${c100}g / 100g • Standard serving: ${serv}g`,
+        mealFoodMetaText: (c100, serv, factor) => `Scale factor: ×${factor} (${c100}g / 100g) • Serving: ${serv}g`,
         aidGuideText: (p, c, u) => `On ${p}: Enter the real carbs (${c}g) into Bolus Wizard / AID — the pump automatically delivers your meal dose (${u} U) adjusted for CGM glucose and active insulin (IOB).`,
         enterInPumpCard: 'Enter in Pump:',
         calcNowBtn: 'Calculate',
@@ -1611,15 +1679,18 @@
 
     const CATEGORIES_META = [
       { id: 'all', icon: '✨', ar: 'الكل', en: 'All' },
-      { id: 'chips', icon: '🥔', ar: 'رقائق الشيبس', en: 'Chips' },
-      { id: 'chocolate', icon: '🍫', ar: 'الشوكولاتة', en: 'Chocolates' },
-      { id: 'juices', icon: '🧃', ar: 'العصائر', en: 'Juices' },
-      { id: 'meals', icon: '🍛', ar: 'الوجبات', en: 'Meals' },
-      { id: 'bread', icon: '🥖', ar: 'الخبز والفواكه', en: 'Bread & Fruit' },
+      { id: 'fruits', icon: '🍓', ar: 'فواكه وخضار', en: 'Fruits & Veg' },
+      { id: 'meals', icon: '🍚', ar: 'نشويات ووجبات', en: 'Rice & Meals' },
+      { id: 'bakery', icon: '🥐', ar: 'معجنات وحلويات', en: 'Bakery & Sweets' },
+      { id: 'icecream', icon: '🍦', ar: 'آيس كريم وبينك بيري', en: 'Ice Cream & Pinkberry' },
+      { id: 'chocolate', icon: '🍫', ar: 'شوكولاتة وكندر', en: 'Chocolates & Kinder' },
+      { id: 'chips', icon: '🥔', ar: 'شيبس', en: 'Chips' },
+      { id: 'juices', icon: '🧃', ar: 'عصائر وقهوة', en: 'Juices & Coffee' },
+      { id: 'restaurants', icon: '🍗', ar: 'مطاعم وبروستد', en: 'Fast Food & Broasted' },
       { id: 'custom', icon: '⭐', ar: 'أصنافي', en: 'My Items' }
     ];
 
-    const CAT_ICONS = { chips: '🥔', chocolate: '🍫', juices: '🧃', meals: '🍛', bread: '🥖', custom: '⭐' };
+    const CAT_ICONS = { fruits: '🍓', meals: '🍚', bakery: '🥐', icecream: '🍦', chocolate: '🍫', chips: '🥔', juices: '🧃', restaurants: '🍗', custom: '⭐' };
 
     const BODY_SITES = [
       { id: 'abd_r', ar: 'البطن - يمين', en: 'Abdomen - R' },
@@ -1795,8 +1866,147 @@
       }
     ];
 
-    // ==================== FOODS & SNACKS CATALOG ====================
+    // ==================== FOODS & SNACKS CATALOG (FROM USER MEDICAL NOTES & PDFS) ====================
     const BUILTIN_FOODS = [
+      // === 1. FRUITS & VEGETABLES (BY DIGITAL SCALE) ===
+      { id: 'f1', catId: 'fruits', name: { ar: 'تفاح (بالميزان ×0.14)', en: 'Apple (×0.14)' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'تفاحه فواكه apple', serving: 150, carbs: 14, fat: 0.2, protein: 0.3 },
+      { id: 'f2', catId: 'fruits', name: { ar: 'برتقال (بالميزان ×0.13)', en: 'Orange (×0.13)' }, pack: { ar: 'حبة متوسطة • 130 جم', en: '1 medium • 130g' }, alias: 'برتقاله فواكه orange', serving: 130, carbs: 13, fat: 0.1, protein: 0.9 },
+      { id: 'f3', catId: 'fruits', name: { ar: 'موز (بالميزان ×0.23)', en: 'Banana (×0.23)' }, pack: { ar: 'حبة مقشّرة • 115 جم', en: '1 peeled • 115g' }, alias: 'موزه فواكه banana', serving: 115, carbs: 23, fat: 0.3, protein: 1.1 },
+      { id: 'f4', catId: 'fruits', name: { ar: 'رمان (بالميزان ×0.19)', en: 'Pomegranate (×0.19)' }, pack: { ar: 'نصف كوب • 100 جم', en: '1/2 cup • 100g' }, alias: 'رمان فواكه pomegranate', serving: 100, carbs: 19, fat: 1.2, protein: 1.7 },
+      { id: 'f5', catId: 'fruits', name: { ar: 'توت أزرق (بالميزان ×0.12)', en: 'Blueberries (×0.12)' }, pack: { ar: 'كوب صغير • 100 جم', en: 'Small cup • 100g' }, alias: 'توت بلوبيري فواكه blueberry', serving: 100, carbs: 12, fat: 0.3, protein: 0.7 },
+      { id: 'f6', catId: 'fruits', name: { ar: 'فراولة (بالميزان ×0.08)', en: 'Strawberries (×0.08)' }, pack: { ar: 'كوب مقطع • 100 جم', en: '100g serving' }, alias: 'فراوله فواكه strawberry', serving: 100, carbs: 8, fat: 0.3, protein: 0.7 },
+      { id: 'f7', catId: 'fruits', name: { ar: 'نكتارين (بالميزان ×0.11)', en: 'Nectarine (×0.11)' }, pack: { ar: 'حبة متوسطة • 140 جم', en: '1 medium • 140g' }, alias: 'نكتارين فواكه nectarine', serving: 140, carbs: 11, fat: 0.3, protein: 1.1 },
+      { id: 'f8', catId: 'fruits', name: { ar: 'كمثرى / عرموط (بالميزان ×0.15)', en: 'Pear (×0.15)' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'كمثرى عرموط فواكه pear', serving: 150, carbs: 15, fat: 0.1, protein: 0.4 },
+      { id: 'f9', catId: 'fruits', name: { ar: 'جح / بطيخ أحمر (بالميزان ×0.08)', en: 'Watermelon (×0.08)' }, pack: { ar: 'قطعة • 150 جم (70 جم≈6 كارب)', en: 'Slice • 150g' }, alias: 'جح بطيخ رقي حبحب watermelon', serving: 150, carbs: 8, fat: 0.2, protein: 0.6 },
+      { id: 'f10', catId: 'fruits', name: { ar: 'أناناس (بالميزان ×0.13)', en: 'Pineapple (×0.13)' }, pack: { ar: 'قطع طازجة • 100 جم', en: 'Fresh chunks • 100g' }, alias: 'اناناس فواكه pineapple', serving: 100, carbs: 13, fat: 0.1, protein: 0.5 },
+      { id: 'f11', catId: 'fruits', name: { ar: 'مشمش (بالميزان ×0.11)', en: 'Apricot (×0.11)' }, pack: { ar: '3 حبات • 100 جم', en: '3 pcs • 100g' }, alias: 'مشمش فواكه apricot', serving: 100, carbs: 11, fat: 0.4, protein: 1.4 },
+      { id: 'f12', catId: 'fruits', name: { ar: 'خوخ (بالميزان ×0.10)', en: 'Peach (×0.10)' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'خوخ دراق فواكه peach', serving: 150, carbs: 10, fat: 0.3, protein: 0.9 },
+      { id: 'f13', catId: 'fruits', name: { ar: 'شمام (بالميزان ×0.08)', en: 'Cantaloupe / Melon (×0.08)' }, pack: { ar: 'قطع • 150 جم', en: 'Cubes • 150g' }, alias: 'شمام بطيخ اصفر melon', serving: 150, carbs: 8, fat: 0.2, protein: 0.8 },
+      { id: 'f14', catId: 'fruits', name: { ar: 'كيوي (بالميزان ×0.15)', en: 'Kiwi (×0.15)' }, pack: { ar: 'حبة متوسطة • 75 جم', en: '1 medium • 75g' }, alias: 'كيوي فواكه kiwi', serving: 75, carbs: 15, fat: 0.5, protein: 1.1 },
+      { id: 'f15', catId: 'fruits', name: { ar: 'مانجا (بالميزان ×0.15)', en: 'Mango (×0.15)' }, pack: { ar: 'كوب قطع • 150 جم', en: '1 cup • 150g' }, alias: 'مانجو مانجا همبا فواكه mango', serving: 150, carbs: 15, fat: 0.4, protein: 0.8 },
+      { id: 'f16', catId: 'fruits', name: { ar: 'كرز (بالميزان ×0.12)', en: 'Cherries (×0.12)' }, pack: { ar: 'حفنة • 100 جم', en: 'Handful • 100g' }, alias: 'كرز فواكه cherry', serving: 100, carbs: 12, fat: 0.2, protein: 1 },
+      { id: 'f17', catId: 'fruits', name: { ar: 'عنب (بالميزان ×0.17)', en: 'Grapes (×0.17)' }, pack: { ar: 'حفنة • 100 جم', en: 'Handful • 100g' }, alias: 'عنب فواكه grapes', serving: 100, carbs: 17, fat: 0.2, protein: 0.7 },
+      { id: 'f18', catId: 'fruits', name: { ar: 'برقوق (بالميزان ×0.11)', en: 'Plum (×0.11)' }, pack: { ar: 'حبتان • 100 جم', en: '2 pcs • 100g' }, alias: 'برقوق بخارى فواكه plum', serving: 100, carbs: 11, fat: 0.3, protein: 0.7 },
+      { id: 'f19', catId: 'fruits', name: { ar: 'كاكا / كاكي (بالميزان ×0.19)', en: 'Persimmon / Kaka (×0.19)' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'كاكا كاكي فواكه persimmon', serving: 150, carbs: 19, fat: 0.2, protein: 0.6 },
+      { id: 'f20', catId: 'fruits', name: { ar: 'تمر خلاص أو سكري (3 حبات)', en: 'Dates (3 pitted pcs)' }, pack: { ar: '3 حبات منزوعة النوى • 24 جم', en: '3 pitted • 24g' }, alias: 'تمر رطب dates', serving: 24, carbs: 75, fat: 0.2, protein: 1.8 },
+      { id: 'f21', catId: 'fruits', name: { ar: 'زهرة / قرنبيط (بالميزان ×0.05)', en: 'Cauliflower (×0.05)' }, pack: { ar: 'كوب • 100 جم', en: '1 cup • 100g' }, alias: 'زهره قرنبيط خضار cauliflower', serving: 100, carbs: 5, fat: 0.3, protein: 1.9 },
+      { id: 'f22', catId: 'fruits', name: { ar: 'بروكلي (بالميزان ×0.07)', en: 'Broccoli (×0.07)' }, pack: { ar: 'كوب • 100 جم (6–7 كارب)', en: '1 cup • 100g' }, alias: 'بروكلي خضار broccoli', serving: 100, carbs: 7, fat: 0.4, protein: 2.8 },
+      { id: 'f23', catId: 'fruits', name: { ar: 'بطاطا حلوة (بالميزان ×0.17)', en: 'Sweet Potato (×0.17)' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'بطاطا حلوه فندال sweet potato', serving: 150, carbs: 17, fat: 0.1, protein: 1.6 },
+      { id: 'f24', catId: 'fruits', name: { ar: 'طماطم كرزية (حبتان = 1 كارب)', en: 'Cherry Tomatoes (2 pcs = 1g)' }, pack: { ar: '4 حبات • 50 جم (2 جم كارب)', en: '4 pcs • 50g' }, alias: 'طماطم كرزيه شيري tomato', serving: 50, carbs: 4, fat: 0.2, protein: 0.9 },
+
+      // === 2. STARCHES, RICE, PASTA & GULF MEALS ===
+      { id: 'g1', catId: 'meals', name: { ar: 'أرز بسمتي أبيض / عيش (×0.28)', en: 'White Basmati Rice (×0.28)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'عيش رز ابيض بسمتي rice', serving: 150, carbs: 28, fat: 0.3, protein: 2.7 },
+      { id: 'g1b', catId: 'meals', name: { ar: 'أرز بسمتي أسمر (×0.23)', en: 'Brown Basmati Rice (×0.23)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'عيش رز اسمر بني brown rice', serving: 150, carbs: 23, fat: 0.9, protein: 2.6 },
+      { id: 'g1c', catId: 'meals', name: { ar: 'أرز أبيض مصري (×0.30)', en: 'Egyptian White Rice (×0.30)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'رز مصري ابيض عيش rice', serving: 150, carbs: 30, fat: 0.4, protein: 2.5 },
+      { id: 'g1d', catId: 'meals', name: { ar: 'أرز مصري بالشعرية (×0.30)', en: 'Egyptian Rice w/ Vermicelli (×0.30)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'رز مصري شعريه شعيريه rice', serving: 150, carbs: 30, fat: 1.5, protein: 2.8 },
+      { id: 'g1e', catId: 'meals', name: { ar: 'أرز صيادية (×0.30)', en: 'Sayadiyah Rice (×0.30)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'رز صياديه سمك عيش sayadiyah', serving: 150, carbs: 30, fat: 2, protein: 2.8 },
+      { id: 'g2', catId: 'meals', name: { ar: 'مجبوس / كبسة دجاج (×0.25)', en: 'Chicken Machboos / Kabsa (×0.25)' }, pack: { ar: 'صحن متوسط • 250 جم', en: 'Medium plate • 250g' }, alias: 'كبسه مجبوس عيش دجاج kabsa', serving: 250, carbs: 25, fat: 6.5, protein: 9.5 },
+      { id: 'g3', catId: 'meals', name: { ar: 'مجبوس / كبسة لحم (×0.24)', en: 'Lamb Machboos / Kabsa (×0.24)' }, pack: { ar: 'صحن متوسط • 250 جم', en: 'Medium plate • 250g' }, alias: 'كبسه مجبوس لحم kabsa', serving: 250, carbs: 24, fat: 8.5, protein: 10 },
+      { id: 'g11', catId: 'meals', name: { ar: 'مكرونة مسلوقة سادة (×0.30)', en: 'Boiled Plain Pasta (×0.30)' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'مكرونه معكرونه باستا pasta', serving: 150, carbs: 30, fat: 0.9, protein: 5 },
+      { id: 'g11b', catId: 'meals', name: { ar: 'مكرونة بالصلصة الحمراء (×0.25)', en: 'Pasta w/ Red Sauce (×0.25)' }, pack: { ar: 'صحن • 200 جم', en: 'Plate • 200g' }, alias: 'مكرونه صلصه حمرا طماطم pasta', serving: 200, carbs: 25, fat: 2.5, protein: 4.5 },
+      { id: 'g11c', catId: 'meals', name: { ar: 'مكرونة بصوص الأجبان الأربعة (×0.17)', en: 'Four-Cheese Pasta (×0.17)' }, pack: { ar: 'صحن • 200 جم', en: 'Plate • 200g' }, alias: 'مكرونه اجبان جبن باستا بيضاء pasta', serving: 200, carbs: 17, fat: 10, protein: 8 },
+      { id: 'g11d', catId: 'meals', name: { ar: 'مكرونة بصوص البولونيز (×0.15)', en: 'Pasta Bolognese (×0.15)' }, pack: { ar: 'صحن • 200 جم', en: 'Plate • 200g' }, alias: 'مكرونه بولونيز لحم مفروم pasta', serving: 200, carbs: 15, fat: 7, protein: 10 },
+      { id: 'g11e', catId: 'meals', name: { ar: 'نودلز سادة (×0.35)', en: 'Plain Noodles (×0.35)' }, pack: { ar: 'صحن • 150 جم', en: 'Bowl • 150g' }, alias: 'نودلز اندومي noodles', serving: 150, carbs: 35, fat: 4, protein: 5 },
+      { id: 'g11f', catId: 'meals', name: { ar: 'لازانيا (×0.15)', en: 'Lasagna (×0.15)' }, pack: { ar: 'قطعة • 250 جم', en: '1 piece • 250g' }, alias: 'لازانيا مكرونه lasagna', serving: 250, carbs: 15, fat: 9, protein: 11 },
+      { id: 'g4', catId: 'meals', name: { ar: 'هريس مطبوخ (×0.18)', en: 'Cooked Harees (×0.18)' }, pack: { ar: 'وعاء متوسط • 200 جم', en: 'Medium bowl • 200g' }, alias: 'هريس harees', serving: 200, carbs: 18, fat: 3.5, protein: 6.5 },
+      { id: 'g5', catId: 'meals', name: { ar: 'جريش مطبوخ (×0.19)', en: 'Cooked Jareesh (×0.19)' }, pack: { ar: 'وعاء متوسط • 200 جم', en: 'Medium bowl • 200g' }, alias: 'جريش jareesh', serving: 200, carbs: 19, fat: 4, protein: 5.5 },
+      { id: 'g6', catId: 'meals', name: { ar: 'بلاليط مطبوخة (×0.35)', en: 'Sweet Vermicelli / Balaleet (×0.35)' }, pack: { ar: 'صحن إفطار • 150 جم', en: 'Breakfast plate • 150g' }, alias: 'بلاليط balaleet', serving: 150, carbs: 35, fat: 6, protein: 5 },
+      { id: 'g7', catId: 'meals', name: { ar: 'ساندويتش شاورما دجاج', en: 'Chicken Shawarma Wrap' }, pack: { ar: 'ساندويتش • 170 جم', en: '1 wrap • 170g' }, alias: 'شاورما shawarma', serving: 170, carbs: 26, fat: 10, protein: 14 },
+      { id: 'g9', catId: 'meals', name: { ar: 'برجر لحم مع الخبز', en: 'Beef Burger with Bun' }, pack: { ar: 'ساندويتش • 180 جم', en: '1 burger • 180g' }, alias: 'برقر برجر burger', serving: 180, carbs: 24, fat: 12, protein: 14 },
+      { id: 'g10', catId: 'meals', name: { ar: 'بطاطس مقلية (بالميزان ×0.30)', en: 'French Fries (Scale ×0.30)' }, pack: { ar: 'حصة وسط • 100 جم (كل عود≈1 كارب)', en: 'Medium • 100g' }, alias: 'بطاط شبس مقلي فرايز fries', serving: 100, carbs: 30, fat: 14, protein: 3.4 },
+      { id: 'g12', catId: 'meals', name: { ar: 'دجاج بوب كورن (×0.20)', en: 'Chicken Popcorn (×0.20)' }, pack: { ar: 'حصة • 100 جم', en: 'Serving • 100g' }, alias: 'بوب كورن بوبكورن دجاج popcorn chicken', serving: 100, carbs: 20, fat: 12, protein: 15 },
+      { id: 'g13', catId: 'meals', name: { ar: 'ناجتس دجاج الكبير (كريزي)', en: 'Al Kabeer Krazee Chicken Nuggets' }, pack: { ar: '4 قطع • 100 جم (العلبة 400 جم)', en: '4 pcs • 100g (400g box)' }, alias: 'ناجتس دجاج الكبير كريزي nuggets kabeer', serving: 100, carbs: 16, fat: 6, protein: 15 },
+      { id: 'g14', catId: 'meals', name: { ar: 'سمبوسة بالجبن أو الدجاج (2 حبة)', en: 'Cheese / Chicken Samosa (2 pcs)' }, pack: { ar: 'حبتان • 60 جم (17 كارب • دهون 10 جم)', en: '2 pcs • 60g (17g carbs)' }, alias: 'سمبوسه جبن دجاج رمضان samosa', serving: 60, carbs: 28.3, fat: 16.7, protein: 8.3 },
+      { id: 'g15', catId: 'meals', name: { ar: 'سمبوسة بالخضار (2 حبة)', en: 'Vegetable Samosa (2 pcs)' }, pack: { ar: 'حبتان • 60 جم (17 كارب • دهون 7 جم)', en: '2 pcs • 60g (17g carbs)' }, alias: 'سمبوسه خضار رمضان samosa', serving: 60, carbs: 28.3, fat: 11.7, protein: 5 },
+      { id: 'g16', catId: 'meals', name: { ar: 'سمبوسة بالبطاطس (2 حبة)', en: 'Potato Samosa (2 pcs)' }, pack: { ar: 'حبتان • 70 جم (30 كارب • دهون 7 جم)', en: '2 pcs • 70g (30g carbs)' }, alias: 'سمبوسه بطاط بطاطس رمضان samosa', serving: 70, carbs: 42.9, fat: 10, protein: 4.3 },
+
+      // === 3. BAKERY, PASTRIES, DONUTS & ARABIC/BAHRAINI SWEETS ===
+      { id: 'p1', catId: 'bakery', name: { ar: 'بيتزا رقيقة (بالميزان ×0.30)', en: 'Thin-Crust Pizza (×0.30)' }, pack: { ar: 'شريحة • 100 جم', en: '1 slice • 100g' }, alias: 'بيتزا رقيقه معجنات pizza', serving: 100, carbs: 30, fat: 10, protein: 12 },
+      { id: 'p2', catId: 'bakery', name: { ar: 'بيتزا سميكة (بالميزان ×0.35)', en: 'Thick-Crust Pizza (×0.35)' }, pack: { ar: 'شريحة • 120 جم', en: '1 slice • 120g' }, alias: 'بيتزا سميكه معجنات pizza', serving: 120, carbs: 35, fat: 11, protein: 11 },
+      { id: 'p3', catId: 'bakery', name: { ar: 'فطائر بطاطس / بازلاء / قرع (×0.40)', en: 'Potato / Pea / Pumpkin Pie (×0.40)' }, pack: { ar: 'فطيرة • 80 جم', en: '1 pie • 80g' }, alias: 'فطاير معجنات بطاطس قرع pies', serving: 80, carbs: 40, fat: 8, protein: 6 },
+      { id: 'p4', catId: 'bakery', name: { ar: 'فطائر جبنة / زعتر / بروتين (×0.30)', en: 'Cheese / Zaatar / Meat Pie (×0.30)' }, pack: { ar: 'فطيرة • 80 جم', en: '1 pie • 80g' }, alias: 'فطاير معجنات جبن زعتر لحم دجاج pies', serving: 80, carbs: 30, fat: 10, protein: 10 },
+      { id: 'p5', catId: 'bakery', name: { ar: 'خبز أو فطائر سادة بدون حشوة (×0.50)', en: 'Plain Bread / Pastry (×0.50)' }, pack: { ar: 'قطعة • 60 جم', en: '1 piece • 60g' }, alias: 'خبز فطاير ساده معجنات bread', serving: 60, carbs: 50, fat: 2, protein: 8 },
+      { id: 'b1', catId: 'bakery', name: { ar: 'خبز عربي أبيض', en: 'White Arabic Bread' }, pack: { ar: 'رغيف متوسط • 60 جم', en: '1 loaf • 60g' }, alias: 'خبز عربي ابيض bread pita', serving: 60, carbs: 55, fat: 1.2, protein: 9 },
+      { id: 'b2', catId: 'bakery', name: { ar: 'خبز عربي أسمر (بُرّ)', en: 'Whole Wheat Arabic Bread' }, pack: { ar: 'رغيف متوسط • 60 جم', en: '1 loaf • 60g' }, alias: 'خبز اسمر بر bread', serving: 60, carbs: 48, fat: 1.8, protein: 10 },
+      { id: 'b3', catId: 'bakery', name: { ar: 'خبز توست أبيض (شريحة)', en: 'White Toast (1 Slice)' }, pack: { ar: 'شريحة • 28 جم', en: '1 slice • 28g' }, alias: 'توست toast', serving: 28, carbs: 49, fat: 3.2, protein: 8.8 },
+      { id: 'b4', catId: 'bakery', name: { ar: 'خبز جباتي / براتا', en: 'Chapati / Paratha' }, pack: { ar: 'قرص واحد • 60 جم', en: '1 piece • 60g' }, alias: 'جباتي براتا chapati', serving: 60, carbs: 46, fat: 12, protein: 7 },
+      { id: 'p6', catId: 'bakery', name: { ar: 'دونات سادة بدون إضافات (×0.55)', en: 'Plain Donut (×0.55)' }, pack: { ar: 'حبة بحجم الكف • 55 جم (≈30 كارب)', en: '1 donut • 55g (~30g)' }, alias: 'دونتس دونات ساده حلويات donut', serving: 55, carbs: 55, fat: 18, protein: 5 },
+      { id: 'p7', catId: 'bakery', name: { ar: 'دونات شوكولاتة / إكلير طولية (×0.60)', en: 'Chocolate Donut / Eclair (×0.60)' }, pack: { ar: 'حبة • 67 جم (≈40–45 كارب)', en: '1 piece • 67g (~40g)' }, alias: 'دونتس دونات شوكلت جوكلت اكلير donut', serving: 67, carbs: 60, fat: 20, protein: 5 },
+      { id: 'p8', catId: 'bakery', name: { ar: 'دونات بالسكر (×0.65)', en: 'Sugar Donut (×0.65)' }, pack: { ar: 'حبة • 65 جم (≈40–45 كارب)', en: '1 donut • 65g (~42g)' }, alias: 'دونتس دونات سكر حلويات donut', serving: 65, carbs: 65, fat: 18, protein: 5 },
+      { id: 'p9', catId: 'bakery', name: { ar: 'دونات صغيرة زعتر أو شوكولاتة', en: 'Mini Donut (Zaatar / Chocolate)' }, pack: { ar: 'حبة صغيرة • 40 جم (≈22 كارب)', en: '1 mini • 40g (~22g)' }, alias: 'دونتس زعتر شوكلت donut', serving: 40, carbs: 55, fat: 16, protein: 5 },
+      { id: 'p10', catId: 'bakery', name: { ar: 'كوكيز متوسطة الحلاوة (×0.65)', en: 'Cookies - Medium Sweet (×0.65)' }, pack: { ar: 'قطعة • 45 جم', en: '1 cookie • 45g' }, alias: 'كوكيز بسكويت حلويات cookies', serving: 45, carbs: 65, fat: 20, protein: 5 },
+      { id: 'p11', catId: 'bakery', name: { ar: 'كوكيز / براونيز عالية الحلاوة (×0.70)', en: 'Sweet Cookies / Brownies (×0.70)' }, pack: { ar: 'قطعة • 50 جم', en: '1 piece • 50g' }, alias: 'كوكيز براونيز صوص حلويات brownies cookies', serving: 50, carbs: 70, fat: 22, protein: 5 },
+      { id: 'p12', catId: 'bakery', name: { ar: 'بان كيك ميني بالصوص (الحبة = 7 كارب)', en: 'Mini Pancake w/ Sauce (1 pc = 7g)' }, pack: { ar: 'حبة واحدة • 15 جم (7 كارب)', en: '1 piece • 15g (7g carbs)' }, alias: 'بان كيك ميني بانكيك pancake', serving: 15, carbs: 46.7, fat: 10, protein: 5 },
+      { id: 'p13', catId: 'bakery', name: { ar: 'مافن (بالميزان ×0.50)', en: 'Muffin (×0.50)' }, pack: { ar: 'قطعة • 70 جم', en: '1 muffin • 70g' }, alias: 'مافن كيك حلويات muffin', serving: 70, carbs: 50, fat: 16, protein: 5 },
+      { id: 'p14', catId: 'bakery', name: { ar: 'خلية نحل (بالميزان ×0.50)', en: 'Honeycomb Bread / Khaliyat Nahl (×0.50)' }, pack: { ar: 'قطعة • 60 جم', en: 'Serving • 60g' }, alias: 'خليه نحل معجنات حلويات', serving: 60, carbs: 50, fat: 12, protein: 7 },
+      { id: 'p15', catId: 'bakery', name: { ar: 'كرواسون بالشوكولاتة (×0.55)', en: 'Chocolate Croissant (×0.55)' }, pack: { ar: 'حبة • 65 جم', en: '1 croissant • 65g' }, alias: 'كرواسون كروسان شوكولاته croissant', serving: 65, carbs: 55, fat: 22, protein: 7 },
+      { id: 'p16', catId: 'bakery', name: { ar: 'كيك منزلي سادة (×0.50)', en: 'Homemade Plain Cake (×0.50)' }, pack: { ar: 'شريحة • 60 جم', en: '1 slice • 60g' }, alias: 'كيك منزلي حلويات cake', serving: 60, carbs: 50, fat: 14, protein: 5 },
+      { id: 'p17', catId: 'bakery', name: { ar: 'حلاوة جيلي / كاندي (الوزن كامل كارب ×1.0)', en: 'Gummy Candy (100% Carbs ×1.0)' }, pack: { ar: 'حصة • 20 جم (20 كارب)', en: 'Serving • 20g (20g carbs)' }, alias: 'حلاوه جيلي كاندي حلاو candy gummy', serving: 20, carbs: 100, fat: 0, protein: 0 },
+      { id: 'p18', catId: 'bakery', name: { ar: 'حلوى بحرينية (50 جم = 39 كارب)', en: 'Bahraini Halwa (50g = 39g)' }, pack: { ar: 'حصة • 50 جم (39 جم كارب)', en: 'Serving • 50g (39g carbs)' }, alias: 'حلوى بحرينيه حلويات عربيه halwa bahrain', serving: 50, carbs: 78, fat: 12, protein: 2 },
+      { id: 'p19', catId: 'bakery', name: { ar: 'بقلاوة (حبة صغيرة 30 جم = 17.5 كارب)', en: 'Baklava (30g = 17.5g)' }, pack: { ar: 'حبة صغيرة • 30 جم', en: '1 small piece • 30g' }, alias: 'بقلاوه حلويات عربيه baklava', serving: 30, carbs: 58.3, fat: 22, protein: 6 },
+      { id: 'p20', catId: 'bakery', name: { ar: 'بسبوسة (قطعة 24 جم = 15 كارب)', en: 'Basbousa (24.3g = 15g)' }, pack: { ar: 'قطعة واحدة • 24.3 جم', en: '1 piece • 24.3g' }, alias: 'بسبوسه حلويات عربيه basbousa', serving: 24.3, carbs: 61.7, fat: 12, protein: 4 },
+      { id: 'p21', catId: 'bakery', name: { ar: 'كنافة بالجبن (مربع 50 جم = 12.5 كارب)', en: 'Cheese Kunafa (50.2g = 12.5g)' }, pack: { ar: 'مربع واحد • 50.2 جم', en: '1 square • 50.2g' }, alias: 'كنافه جبن حلويات عربيه kunafa', serving: 50.2, carbs: 24.9, fat: 18, protein: 9 },
+      { id: 'p22', catId: 'bakery', name: { ar: 'معمول بالتمر (حبة 50 جم = 28 كارب)', en: 'Date Maamoul (50g = 28g)' }, pack: { ar: 'حبة واحدة • 50 جم', en: '1 piece • 50g' }, alias: 'معمول تمر حلويات عربيه maamoul', serving: 50, carbs: 56, fat: 18, protein: 5 },
+      { id: 'p23', catId: 'bakery', name: { ar: 'غريبة (حبة 20 جم = 10 كارب)', en: 'Ghorayeba (20g = 10g)' }, pack: { ar: 'حبة واحدة • 20 جم', en: '1 piece • 20g' }, alias: 'غريبه حلويات عربيه ghorayeba', serving: 20, carbs: 50, fat: 26, protein: 5 },
+      { id: 'p24', catId: 'bakery', name: { ar: 'برازق بالسمسم والعسل (2 حبة = 12 كارب)', en: 'Barazek Sesame Cookies (30g = 12g)' }, pack: { ar: 'حبتان صغيرتان • 30 جم', en: '2 small pcs • 30g' }, alias: 'برازق سمسم فستق حلويات عربيه', serving: 30, carbs: 40, fat: 24, protein: 10 },
+      { id: 'p25', catId: 'bakery', name: { ar: 'حلاوة الجبن (55 جم = 20 كارب)', en: 'Halawet El Jibn (55g = 20g)' }, pack: { ar: 'قطعة • 55 جم', en: '1 piece • 55g' }, alias: 'حلاوه الجبن حلويات عربيه', serving: 55, carbs: 36.4, fat: 10, protein: 8 },
+      { id: 'p26', catId: 'bakery', name: { ar: 'حلاوة طحينية (2 مربع = 14 كارب)', en: 'Halawa / Halva (25g = 14g)' }, pack: { ar: 'مربعان • 25 جم', en: '2 squares • 25g' }, alias: 'حلاوه رهش طحينيه حلويات halva', serving: 25, carbs: 56, fat: 24, protein: 12 },
+      { id: 'p27', catId: 'bakery', name: { ar: 'غزل البنات بالفستق (كوب 50 جم = 43 كارب)', en: 'Cotton Candy w/ Pistachio (50g = 43g)' }, pack: { ar: 'كوب واحد • 50 جم', en: '1 cup • 50g' }, alias: 'غزل البنات شعر بنات حلويات', serving: 50, carbs: 86, fat: 6, protein: 2 },
+      { id: 'p28', catId: 'bakery', name: { ar: 'فالودة (نصف كوب 135 جم = 21.3 كارب)', en: 'Falooda (135g = 21.3g)' }, pack: { ar: 'نصف كوب • 135 جم', en: '1/2 cup • 135g' }, alias: 'فالوده حلويات عربيه falooda', serving: 135, carbs: 15.8, fat: 4, protein: 3 },
+      { id: 'p29', catId: 'bakery', name: { ar: 'قمر الدين / مشمش مجفف (34 جم = 28 كارب)', en: 'Qamar Al-Din Apricot (34g = 28g)' }, pack: { ar: 'ثلث كوب • 34 جم', en: '1/3 cup • 34g' }, alias: 'قمر الدين مشمش مجفف رمضان', serving: 34, carbs: 82.4, fat: 0.5, protein: 2 },
+
+      // === 4. ICE CREAM & PINKBERRY (OFFICIAL PDF + GULF BRANDS) ===
+      { id: 'ic1', catId: 'icecream', name: { ar: 'آيس كريم ساندويش السعودية (فانيليا/فراولة/كراميل)', en: 'Saudia Ice Cream Sandwich' }, pack: { ar: 'حبة واحدة • 65 جم (24 كارب)', en: '1 piece • 65g (24g carbs)' }, alias: 'ايس كريم ايسكريم ساندوتش السعوديه', serving: 65, carbs: 36.9, fat: 10, protein: 4 },
+      { id: 'ic2', catId: 'icecream', name: { ar: 'آيس كريم ساندويش السعودية (25 كارب)', en: 'Saudia Classic Sandwich (25g)' }, pack: { ar: 'حبة واحدة • 65 جم (25 كارب)', en: '1 piece • 65g (25g carbs)' }, alias: 'ايس كريم ايسكريم ساندوتش السعوديه', serving: 65, carbs: 38.5, fat: 10, protein: 4 },
+      { id: 'ic3', catId: 'icecream', name: { ar: 'آيس كريم السعودية UFO', en: 'Saudia UFO Ice Cream' }, pack: { ar: 'حبة واحدة • 60 جم (24 كارب)', en: '1 piece • 60g (24g carbs)' }, alias: 'ايس كريم ايسكريم السعوديه ufo', serving: 60, carbs: 40, fat: 12, protein: 4 },
+      { id: 'ic4', catId: 'icecream', name: { ar: 'آيس كريم راوند بسكويت (Round)', en: 'Round Biscuit Ice Cream Sandwich' }, pack: { ar: 'حبة واحدة • 75 جم (29 كارب)', en: '1 piece • 75g (29g carbs)' }, alias: 'ايس كريم ايسكريم راوند بسكوت round', serving: 75, carbs: 38.7, fat: 12, protein: 4 },
+      { id: 'ic5', catId: 'icecream', name: { ar: 'آيس كريم كون سوفت سيرف (فانيليا/فراولة)', en: 'Soft Serve Ice Cream Cone' }, pack: { ar: 'كون واحد • 85 جم (25 كارب)', en: '1 cone • 85g (25g carbs)' }, alias: 'ايس كريم ايسكريم كون ماك بسكوت soft serve', serving: 85, carbs: 29.4, fat: 8, protein: 4 },
+      { id: 'ic6', catId: 'icecream', name: { ar: 'آيس كريم كون بابو / شوكولاتة (21 كارب)', en: 'Babo / Chocolate Cone (21g)' }, pack: { ar: 'كون واحد • 70 جم (21 كارب)', en: '1 cone • 70g (21g carbs)' }, alias: 'ايس كريم ايسكريم بابو كون babo', serving: 70, carbs: 30, fat: 9, protein: 3.5 },
+      { id: 'ic7', catId: 'icecream', name: { ar: 'آيس كريم كورنيش (Corniche)', en: 'Corniche Ice Cream Cone' }, pack: { ar: 'كون واحد • 75 جم (24 كارب)', en: '1 cone • 75g (24g carbs)' }, alias: 'ايس كريم ايسكريم كورنيش corniche', serving: 75, carbs: 32, fat: 10, protein: 3.5 },
+      { id: 'ic8', catId: 'icecream', name: { ar: 'آيس كريم ساندويش KDD (خفيف)', en: 'KDD Ice Cream Sandwich' }, pack: { ar: 'حبة واحدة • 50 جم (15 كارب)', en: '1 piece • 50g (15g carbs)' }, alias: 'ايس كريم ايسكريم كي دي دي ساندوتش kdd', serving: 50, carbs: 30, fat: 6, protein: 3 },
+      { id: 'ic9', catId: 'icecream', name: { ar: 'آيس كريم KDD فيلكا / بليتز (Blitz)', en: 'KDD Blitz / Failaka Lolly' }, pack: { ar: 'حبة واحدة • 55 جم (11 كارب)', en: '1 bar • 55g (11g carbs)' }, alias: 'ايس كريم فيلكا بليتز كي دي دي kdd blitz', serving: 55, carbs: 20, fat: 3, protein: 1 },
+      { id: 'ic10', catId: 'icecream', name: { ar: 'آيس كريم KDD مثلث توت', en: 'KDD Raspberry Lolly' }, pack: { ar: 'حبة واحدة • 55 جم (13 كارب)', en: '1 lolly • 55g (13g carbs)' }, alias: 'ايس كريم مثلث توت كي دي دي kdd raspberry', serving: 55, carbs: 23.6, fat: 0, protein: 0 },
+      { id: 'ic11', catId: 'icecream', name: { ar: 'آيس كريم KDD مثلث موز', en: 'KDD Banana Lolly' }, pack: { ar: 'حبة واحدة • 65 جم (17 كارب)', en: '1 lolly • 65g (17g carbs)' }, alias: 'ايس كريم مثلث موز كي دي دي kdd banana', serving: 65, carbs: 26.2, fat: 2, protein: 1 },
+      { id: 'ic12', catId: 'icecream', name: { ar: 'آيس كريم KDD صاروخ', en: 'KDD Rocket (Sarookh)' }, pack: { ar: 'حبة واحدة • 55 جم (12 كارب)', en: '1 bar • 55g (12g carbs)' }, alias: 'ايس كريم صاروخ كي دي دي kdd', serving: 55, carbs: 21.8, fat: 0, protein: 0 },
+      { id: 'ic13', catId: 'icecream', name: { ar: 'آيس كريم شوكو ريكو (Choco Rico)', en: 'Choco Rico Ice Cream' }, pack: { ar: 'حبة واحدة • 60 جم (17 كارب)', en: '1 bar • 60g (17g carbs)' }, alias: 'ايس كريم شوكو ريكو كاكاو choco rico', serving: 60, carbs: 28.3, fat: 4, protein: 2 },
+      { id: 'pb1', catId: 'icecream', name: { ar: 'بينك بيري أوريجينال (Pinkberry Original)', en: 'Pinkberry Original Froyo' }, pack: { ar: 'صغير 142 جم (31 كارب) • ميني 85 جم (19)', en: 'Small 142g (31g) • Mini 85g (19g)' }, alias: 'بينك بيري بنك بيري زبادي مثلج pinkberry', serving: 142, carbs: 22.0, fat: 0, protein: 4.2 },
+      { id: 'pb2', catId: 'icecream', name: { ar: 'بينك بيري شوكولاتة بالبندق (Hazelnut)', en: 'Pinkberry Chocolate Hazelnut' }, pack: { ar: 'صغير 142 جم (37 كارب) • وسط 227 جم (59)', en: 'Small 142g (37g) • Med 227g (59g)' }, alias: 'بينك بيري بنك بيري شوكولاته بندق pinkberry', serving: 142, carbs: 26.0, fat: 4.2, protein: 4.2 },
+      { id: 'pb3', catId: 'icecream', name: { ar: 'بينك بيري كوكيز آند كريم', en: 'Pinkberry Cookies n’ Cream' }, pack: { ar: 'صغير 142 جم (37 كارب) • وسط 227 جم (59)', en: 'Small 142g (37g) • Med 227g (59g)' }, alias: 'بينك بيري بنك بيري كوكيز اوريو pinkberry', serving: 142, carbs: 26.0, fat: 2.1, protein: 4.2 },
+      { id: 'pb4', catId: 'icecream', name: { ar: 'بينك بيري كوكيز شوكولاتة (Choc Chip)', en: 'Pinkberry Chocolate Chip Cookie' }, pack: { ar: 'صغير 142 جم (35 كارب) • وسط 227 جم (57)', en: 'Small 142g (35g) • Med 227g (57g)' }, alias: 'بينك بيري بنك بيري كوكيز pinkberry', serving: 142, carbs: 25.0, fat: 2.5, protein: 4.2 },
+      { id: 'pb5', catId: 'icecream', name: { ar: 'بينك بيري رمان (Pomegranate)', en: 'Pinkberry Pomegranate' }, pack: { ar: 'صغير 142 جم (34 كارب) • وسط 227 جم (54)', en: 'Small 142g (34g) • Med 227g (54g)' }, alias: 'بينك بيري بنك بيري رمان pinkberry', serving: 142, carbs: 23.8, fat: 0, protein: 3.5 },
+      { id: 'pb6', catId: 'icecream', name: { ar: 'بينك بيري فانيليا بين (Vanilla Bean)', en: 'Pinkberry Vanilla Bean' }, pack: { ar: 'صغير 142 جم (31 كارب) • وسط 227 جم (49)', en: 'Small 142g (31g) • Med 227g (49g)' }, alias: 'بينك بيري بنك بيري فانيلا pinkberry', serving: 142, carbs: 21.6, fat: 0, protein: 4.2 },
+      { id: 'pb7', catId: 'icecream', name: { ar: 'بينك بيري ماتشا (Matcha Tart)', en: 'Pinkberry Matcha (Tart)' }, pack: { ar: 'صغير 142 جم (30 كارب) • وسط 227 جم (48)', en: 'Small 142g (30g) • Med 227g (48g)' }, alias: 'بينك بيري بنك بيري ماتشا pinkberry', serving: 142, carbs: 21.1, fat: 0, protein: 4.2 },
+      { id: 'pb8', catId: 'icecream', name: { ar: 'بينك بيري زبدة الفول السوداني', en: 'Pinkberry Peanut Butter' }, pack: { ar: 'صغير 142 جم (31 كارب) • دهون 10 جم', en: 'Small 142g (31g) • Fat 10g' }, alias: 'بينك بيري بنك بيري فول سوداني pinkberry', serving: 142, carbs: 21.7, fat: 7.0, protein: 6.3 },
+      { id: 'pb9', catId: 'icecream', name: { ar: 'بينك بيري مانجو استوائي (Tropical Mango)', en: 'Pinkberry Tropical Mango' }, pack: { ar: 'صغير 142 جم (37 كارب) • وسط 227 جم (59)', en: 'Small 142g (37g) • Med 227g (59g)' }, alias: 'بينك بيري بنك بيري مانجا مانجو pinkberry', serving: 142, carbs: 26.0, fat: 0, protein: 0 },
+      { id: 'pb10', catId: 'icecream', name: { ar: 'بينك بيري آيس كريم شوكولاتة', en: 'Pinkbee’s Chocolate Ice Cream' }, pack: { ar: 'صغير 142 جم (28 كارب) • وسط 227 جم (45)', en: 'Small 142g (28g) • Med 227g (45g)' }, alias: 'بينك بيري بنك بيري ايس كريم شوكولاته pinkberry', serving: 142, carbs: 19.8, fat: 3.5, protein: 7.0 },
+      { id: 'pb11', catId: 'icecream', name: { ar: 'بينك بيري آيس كريم كوكي بتر (لوتس)', en: 'Pinkbee’s Cookie Butter Ice Cream' }, pack: { ar: 'صغير 142 جم (36 كارب) • وسط 227 جم (57)', en: 'Small 142g (36g) • Med 227g (57g)' }, alias: 'بينك بيري بنك بيري لوتس كوكي بتر pinkberry', serving: 142, carbs: 25.1, fat: 6.3, protein: 7.0 },
+      { id: 'pb12', catId: 'icecream', name: { ar: 'بينك بيري بسكويت وافل كون (Waffle Cone)', en: 'Pinkberry Waffle Cone' }, pack: { ar: 'قطعة واحدة • 22 جم (19 كارب)', en: '1 cone • 22g (19g carbs)' }, alias: 'بينك بيري بنك بيري وافل كون بسكوت pinkberry', serving: 22, carbs: 86.4, fat: 0, protein: 4.5 },
+
+      // === 5. CHOCOLATES & FULL KINDER LINEUP ===
+      { id: 'c8', catId: 'chocolate', name: { ar: 'شوكولاتة كندر (إصبع واحد = 6 كارب)', en: 'Kinder Chocolate (1 Bar = 6g)' }, pack: { ar: 'إصبع واحد • 12.5 جم (6 كارب)', en: '1 bar • 12.5g (6g carbs)' }, alias: 'جوكلت شوكولاته كاكاو كندر kinder', serving: 12.5, carbs: 48, fat: 35, protein: 8.7 },
+      { id: 'c7a', catId: 'chocolate', name: { ar: 'كندر بوينو (إصبع واحد = 11 كارب)', en: 'Kinder Bueno (1 Finger = 11g)' }, pack: { ar: 'إصبع واحد • 21.5 جم (11 كارب)', en: '1 finger • 21.5g (11g carbs)' }, alias: 'جوكلت شوكولاته كندر بوينو kinder bueno', serving: 21.5, carbs: 51.2, fat: 37.3, protein: 8.6 },
+      { id: 'c7', catId: 'chocolate', name: { ar: 'كندر بوينو (عبوة إصبعين = 22 كارب)', en: 'Kinder Bueno (2 Fingers = 22g)' }, pack: { ar: 'إصبعان • 43 جم (22 كارب)', en: '2-bar pack • 43g (22g carbs)' }, alias: 'جوكلت شوكولاته كندر بوينو kinder bueno', serving: 43, carbs: 51.2, fat: 37.3, protein: 8.6 },
+      { id: 'c14', catId: 'chocolate', name: { ar: 'كندر ماكسي (Kinder Maxi = 11 كارب)', en: 'Kinder Maxi (11g carbs)' }, pack: { ar: 'إصبع واحد • 21 جم (11 كارب)', en: '1 bar • 21g (11g carbs)' }, alias: 'جوكلت شوكولاته كندر ماكسي kinder maxi', serving: 21, carbs: 52.4, fat: 35, protein: 8.7 },
+      { id: 'c15', catId: 'chocolate', name: { ar: 'كندر جوي (Kinder Joy = 10 كارب)', en: 'Kinder Joy (10g carbs)' }, pack: { ar: 'بيضة واحدة • 20 جم (10 كارب)', en: '1 egg • 20g (10g carbs)' }, alias: 'جوكلت شوكولاته كندر جوي بيضه kinder joy', serving: 20, carbs: 50, fat: 32, protein: 8.2 },
+      { id: 'c16', catId: 'chocolate', name: { ar: 'كندر ديليس (Kinder Delice = 24 كارب)', en: 'Kinder Delice (24g carbs)' }, pack: { ar: 'قطعة واحدة • 39 جم (24 كارب)', en: '1 cake • 39g (24g carbs)' }, alias: 'جوكلت شوكولاته كيك كندر ديليس kinder delice', serving: 39, carbs: 61.5, fat: 22.7, protein: 5.5 },
+      { id: 'c17', catId: 'chocolate', name: { ar: 'كندر كاردز (Kinder Cards = 7 كارب)', en: 'Kinder Cards (7g carbs)' }, pack: { ar: 'مغلف واحد • 12.8 جم (7 كارب)', en: '1 pack • 12.8g (7g carbs)' }, alias: 'جوكلت شوكولاته بسكوت كندر كاردز kinder cards', serving: 12.8, carbs: 54.7, fat: 26.9, protein: 11.9 },
+      { id: 'c18', catId: 'chocolate', name: { ar: 'كندر كانتري بالحبوب (13 كارب)', en: 'Kinder Cereals / Country (13g)' }, pack: { ar: 'قطعة واحدة • 23.5 جم (13 كارب)', en: '1 bar • 23.5g (13g carbs)' }, alias: 'جوكلت شوكولاته كندر حبوب كانتري kinder country', serving: 23.5, carbs: 55.3, fat: 33.8, protein: 8.6 },
+      { id: 'c19', catId: 'chocolate', name: { ar: 'كندر شوكو بونز (الحبة = 3 كارب)', en: 'Kinder Schoko-Bons (1 pc = 3g)' }, pack: { ar: 'حبة واحدة • 5.8 جم (3 كارب)', en: '1 piece • 5.8g (3g carbs)' }, alias: 'جوكلت شوكولاته كندر شوكوبونز kinder schoko bons', serving: 5.8, carbs: 51.7, fat: 36.6, protein: 8.3 },
+      { id: 'c20', catId: 'chocolate', name: { ar: 'كندر شوكو بونز كريسبي (الحبة = 3.7 كارب)', en: 'Kinder Schoko-Bons Crispy (1 pc = 3.7g)' }, pack: { ar: 'حبة واحدة • 6.8 جم (3.7 كارب)', en: '1 piece • 6.8g (3.7g carbs)' }, alias: 'جوكلت شوكولاته كندر كريسبي kinder crispy', serving: 6.8, carbs: 54.4, fat: 35, protein: 8 },
+      { id: 'c21', catId: 'chocolate', name: { ar: 'كندر بوينو ميني (الحبة = 2.7 كارب)', en: 'Kinder Bueno Mini (1 pc = 2.7g)' }, pack: { ar: 'حبة واحدة • 5.4 جم (2.7 كارب)', en: '1 piece • 5.4g (2.7g carbs)' }, alias: 'جوكلت شوكولاته كندر بوينو ميني kinder mini', serving: 5.4, carbs: 50, fat: 37, protein: 8.5 },
+      { id: 'c1', catId: 'chocolate', name: { ar: 'كيت كات (إصبعان)', en: 'KitKat (2-Finger)' }, pack: { ar: 'إصبعان • 20.7 جم', en: '2 fingers • 20.7g' }, alias: 'جوكلت شوكولاته كاكاو kitkat', serving: 20.7, carbs: 62.8, fat: 25.6, protein: 6.5 },
+      { id: 'c2', catId: 'chocolate', name: { ar: 'كيت كات (4 أصابع)', en: 'KitKat (4-Finger)' }, pack: { ar: '4 أصابع • 41.5 جم', en: '4 fingers • 41.5g' }, alias: 'جوكلت شوكولاته كاكاو kitkat', serving: 41.5, carbs: 62.7, fat: 25.6, protein: 6.5 },
+      { id: 'c3', catId: 'chocolate', name: { ar: 'سنيكرز (Snickers)', en: 'Snickers Bar' }, pack: { ar: 'قطعة عادية • 50 جم', en: 'Single bar • 50g' }, alias: 'جوكلت شوكولاته كاكاو snickers', serving: 50, carbs: 60, fat: 23, protein: 8.6 },
+      { id: 'c4', catId: 'chocolate', name: { ar: 'مارس (Mars)', en: 'Mars Bar' }, pack: { ar: 'قطعة عادية • 51 جم', en: 'Single bar • 51g' }, alias: 'جوكلت شوكولاته كاكاو mars', serving: 51, carbs: 70.6, fat: 16.7, protein: 4.4 },
+      { id: 'c5', catId: 'chocolate', name: { ar: 'تويكس (Twix)', en: 'Twix (2 Bars)' }, pack: { ar: 'إصبعان • 50 جم', en: '2 bars • 50g' }, alias: 'جوكلت شوكولاته كاكاو twix', serving: 50, carbs: 64, fat: 24, protein: 4.5 },
+      { id: 'c6', catId: 'chocolate', name: { ar: 'جالكسي شوكولاتة بالحليب', en: 'Galaxy Smooth Milk' }, pack: { ar: 'قطعة عادية • 36 جم', en: 'Single bar • 36g' }, alias: 'جوكلت شوكولاته كاكاو galaxy', serving: 36, carbs: 58.3, fat: 32, protein: 7.3 },
+      { id: 'c9', catId: 'chocolate', name: { ar: 'باونتي (Bounty)', en: 'Bounty (2 Pieces)' }, pack: { ar: 'قطعتان • 57 جم', en: '2 pieces • 57g' }, alias: 'جوكلت شوكولاته كاكاو bounty', serving: 57, carbs: 59.6, fat: 26, protein: 3.8 },
+      { id: 'c10', catId: 'chocolate', name: { ar: 'مالتيزرز (Maltesers)', en: 'Maltesers Bag' }, pack: { ar: 'كيس عادي • 37 جم', en: 'Standard bag • 37g' }, alias: 'جوكلت شوكولاته كاكاو maltesers', serving: 37, carbs: 62.2, fat: 24.5, protein: 8.2 },
+      { id: 'c11', catId: 'chocolate', name: { ar: 'فليك (Cadbury Flake)', en: 'Cadbury Flake' }, pack: { ar: 'قطعة عادية • 32 جم', en: 'Single bar • 32g' }, alias: 'جوكلت شوكولاته كاكاو flake', serving: 32, carbs: 59.4, fat: 29.5, protein: 7.3 },
+      { id: 'c12', catId: 'chocolate', name: { ar: 'بسكويت أوريو (4 قطع)', en: 'Oreo Cookies (4 pcs)' }, pack: { ar: '4 قطع • 38 جم', en: '4 cookies • 38g' }, alias: 'جوكلت بسكوت oreo', serving: 38, carbs: 68.4, fat: 20, protein: 5 },
+      { id: 'c13', catId: 'chocolate', name: { ar: 'شوكولاتة نوتيلا (ملعقة كبيرة)', en: 'Nutella Spread (1 tbsp)' }, pack: { ar: 'ملعقة كبيرة • 15 جم', en: '1 tbsp • 15g' }, alias: 'جوكلت شوكولاته nutella', serving: 15, carbs: 57.5, fat: 30.9, protein: 6.3 },
+
+      // === 6. CHIPS & CRISPS ===
       { id: 's1', catId: 'chips', name: { ar: 'شيبس عُمان (Chips Oman)', en: 'Chips Oman' }, pack: { ar: 'كيس عادي • 15 جم', en: 'Regular bag • 15g' }, alias: 'اشباس شيبسات بطاطس', serving: 15, carbs: 53.3, fat: 33, protein: 6 },
       { id: 's2', catId: 'chips', name: { ar: 'رقائق / بفك صحار عُمان', en: 'Sohar Chips / Pofak Oman' }, pack: { ar: 'كيس عادي • 15 جم', en: 'Regular bag • 15g' }, alias: 'اشباس شيبس صحار', serving: 15, carbs: 60, fat: 27, protein: 6 },
       { id: 's3', catId: 'chips', name: { ar: 'رقائق ليز صغير (ملح / جبن / حار)', en: 'Lay’s Chips (Small)' }, pack: { ar: 'كيس صغير • 23 جم', en: 'Small bag • 23g' }, alias: 'اشباس شيبس ليز lays', serving: 23, carbs: 52.2, fat: 33, protein: 6.5 },
@@ -1809,20 +2019,23 @@
       { id: 's10', catId: 'chips', name: { ar: 'تاكيس فويجو (Takis)', en: 'Takis Fuego' }, pack: { ar: 'كيس وسط • 56 جم', en: 'Medium bag • 56g' }, alias: 'اشباس شيبس takis', serving: 56, carbs: 57.1, fat: 28, protein: 7 },
       { id: 's11', catId: 'chips', name: { ar: 'فشار جاهز مملّح', en: 'Salted Popcorn' }, pack: { ar: 'كيس صغير • 25 جم', en: 'Small bag • 25g' }, alias: 'بوب كورن popcorn', serving: 25, carbs: 56, fat: 24, protein: 9 },
 
-      { id: 'c1', catId: 'chocolate', name: { ar: 'كيت كات (إصبعان)', en: 'KitKat (2-Finger)' }, pack: { ar: 'إصبعان • 20.7 جم', en: '2 fingers • 20.7g' }, alias: 'جوكلت شوكولاته كاكاو kitkat', serving: 20.7, carbs: 62.8, fat: 25.6, protein: 6.5 },
-      { id: 'c2', catId: 'chocolate', name: { ar: 'كيت كات (4 أصابع)', en: 'KitKat (4-Finger)' }, pack: { ar: '4 أصابع • 41.5 جم', en: '4 fingers • 41.5g' }, alias: 'جوكلت شوكولاته كاكاو kitkat', serving: 41.5, carbs: 62.7, fat: 25.6, protein: 6.5 },
-      { id: 'c3', catId: 'chocolate', name: { ar: 'سنيكرز (Snickers)', en: 'Snickers Bar' }, pack: { ar: 'قطعة عادية • 50 جم', en: 'Single bar • 50g' }, alias: 'جوكلت شوكولاته كاكاو snickers', serving: 50, carbs: 60, fat: 23, protein: 8.6 },
-      { id: 'c4', catId: 'chocolate', name: { ar: 'مارس (Mars)', en: 'Mars Bar' }, pack: { ar: 'قطعة عادية • 51 جم', en: 'Single bar • 51g' }, alias: 'جوكلت شوكولاته كاكاو mars', serving: 51, carbs: 70.6, fat: 16.7, protein: 4.4 },
-      { id: 'c5', catId: 'chocolate', name: { ar: 'تويكس (Twix)', en: 'Twix (2 Bars)' }, pack: { ar: 'إصبعان • 50 جم', en: '2 bars • 50g' }, alias: 'جوكلت شوكولاته كاكاو twix', serving: 50, carbs: 64, fat: 24, protein: 4.5 },
-      { id: 'c6', catId: 'chocolate', name: { ar: 'جالكسي شوكولاتة بالحليب', en: 'Galaxy Smooth Milk' }, pack: { ar: 'قطعة عادية • 36 جم', en: 'Single bar • 36g' }, alias: 'جوكلت شوكولاته كاكاو galaxy', serving: 36, carbs: 58.3, fat: 32, protein: 7.3 },
-      { id: 'c7', catId: 'chocolate', name: { ar: 'كندر بوينو (Kinder Bueno)', en: 'Kinder Bueno (2 Bars)' }, pack: { ar: 'عبوة إصبعين • 43 جم', en: '2-bar pack • 43g' }, alias: 'جوكلت شوكولاته كاكاو kinder', serving: 43, carbs: 49.5, fat: 37.3, protein: 8.6 },
-      { id: 'c8', catId: 'chocolate', name: { ar: 'شوكولاتة كندر (إصبع واحد)', en: 'Kinder Chocolate (1 Bar)' }, pack: { ar: 'إصبع واحد • 12.5 جم', en: '1 bar • 12.5g' }, alias: 'جوكلت شوكولاته كاكاو kinder', serving: 12.5, carbs: 53.6, fat: 35, protein: 8.7 },
-      { id: 'c9', catId: 'chocolate', name: { ar: 'باونتي (Bounty)', en: 'Bounty (2 Pieces)' }, pack: { ar: 'قطعتان • 57 جم', en: '2 pieces • 57g' }, alias: 'جوكلت شوكولاته كاكاو bounty', serving: 57, carbs: 59.6, fat: 26, protein: 3.8 },
-      { id: 'c10', catId: 'chocolate', name: { ar: 'مالتيزرز (Maltesers)', en: 'Maltesers Bag' }, pack: { ar: 'كيس عادي • 37 جم', en: 'Standard bag • 37g' }, alias: 'جوكلت شوكولاته كاكاو maltesers', serving: 37, carbs: 62.2, fat: 24.5, protein: 8.2 },
-      { id: 'c11', catId: 'chocolate', name: { ar: 'فليك (Cadbury Flake)', en: 'Cadbury Flake' }, pack: { ar: 'قطعة عادية • 32 جم', en: 'Single bar • 32g' }, alias: 'جوكلت شوكولاته كاكاو flake', serving: 32, carbs: 59.4, fat: 29.5, protein: 7.3 },
-      { id: 'c12', catId: 'chocolate', name: { ar: 'بسكويت أوريو (4 قطع)', en: 'Oreo Cookies (4 pcs)' }, pack: { ar: '4 قطع • 38 جم', en: '4 cookies • 38g' }, alias: 'جوكلت بسكوت oreo', serving: 38, carbs: 68.4, fat: 20, protein: 5 },
-      { id: 'c13', catId: 'chocolate', name: { ar: 'شوكولاتة نوتيلا (ملعقة كبيرة)', en: 'Nutella Spread (1 tbsp)' }, pack: { ar: 'ملعقة كبيرة • 15 جم', en: '1 tbsp • 15g' }, alias: 'جوكلت شوكولاته nutella', serving: 15, carbs: 57.5, fat: 30.9, protein: 6.3 },
-
+      // === 7. JUICES, SMOOTHIES & COFFEE ===
+      { id: 'j14', catId: 'juices', name: { ar: 'عصير موز (بالميزان ×0.16)', en: 'Banana Juice (×0.16)' }, pack: { ar: 'كوب • 250 مل (كل 100 جم = 16 كارب)', en: 'Cup • 250ml (16g/100ml)' }, alias: 'عصير موز حليب عصاير banana juice', serving: 250, carbs: 16, fat: 1, protein: 2 },
+      { id: 'j15', catId: 'juices', name: { ar: 'عصير تفاح طبيعي (كوب = 28 كارب)', en: 'Apple Juice (250ml = 28g)' }, pack: { ar: 'كوب • 250 مل (28 كارب)', en: '1 cup • 250ml (28g carbs)' }, alias: 'عصير تفاح عصاير apple juice', serving: 250, carbs: 11.2, fat: 0, protein: 0 },
+      { id: 'j16', catId: 'juices', name: { ar: 'عصير برتقال طبيعي (كوب = 30 كارب)', en: 'Fresh Orange Juice (250ml = 30g)' }, pack: { ar: 'كوب • 250 مل (30 كارب)', en: '1 cup • 250ml (30g carbs)' }, alias: 'عصير برتقال طبيعي عصاير orange juice', serving: 250, carbs: 12, fat: 0, protein: 0.7 },
+      { id: 'j17', catId: 'juices', name: { ar: 'عصير جزر (كوب = 23.2 كارب)', en: 'Carrot Juice (250ml = 23.2g)' }, pack: { ar: 'كوب • 250 مل (23.2 كارب)', en: '1 cup • 250ml' }, alias: 'عصير جزر عصاير carrot juice', serving: 250, carbs: 9.3, fat: 0, protein: 1 },
+      { id: 'j18', catId: 'juices', name: { ar: 'عصير أناناس (كوب = 31.9 كارب)', en: 'Pineapple Juice (250ml = 31.9g)' }, pack: { ar: 'كوب • 250 مل (31.9 كارب)', en: '1 cup • 250ml' }, alias: 'عصير اناناس عصاير pineapple juice', serving: 250, carbs: 12.8, fat: 0, protein: 0.4 },
+      { id: 'j19', catId: 'juices', name: { ar: 'ليموناضة (كوب = 27 كارب)', en: 'Lemonade (250ml = 27g)' }, pack: { ar: 'كوب • 250 مل (27 كارب)', en: '1 cup • 250ml' }, alias: 'عصير ليمون ليموناضه lemonade', serving: 250, carbs: 10.8, fat: 0, protein: 0 },
+      { id: 'j20', catId: 'juices', name: { ar: 'عصير تمر هندي (كوب = 45 كارب)', en: 'Tamarind Juice (250ml = 45g)' }, pack: { ar: 'كوب • 250 مل (45 كارب)', en: '1 cup • 250ml' }, alias: 'تمر هندي رمضان عصاير tamarind', serving: 250, carbs: 18, fat: 0, protein: 0 },
+      { id: 'j21', catId: 'juices', name: { ar: 'جلاب (كوب = 17.5 كارب)', en: 'Jallab (250ml = 17.5g)' }, pack: { ar: 'كوب • 250 مل (17.5 كارب)', en: '1 cup • 250ml' }, alias: 'جلاب رمضان عصاير jallab', serving: 250, carbs: 7, fat: 0, protein: 0 },
+      { id: 'j22', catId: 'juices', name: { ar: 'قهوة مثلجة سادة (354 مل = 15 كارب)', en: 'Iced Coffee (354ml = 15g)' }, pack: { ar: 'كوب ونصف • 354 مل', en: 'Grande • 354ml (15g carbs)' }, alias: 'قهوه مثلجه ستاربكس ايس كوفي iced coffee', serving: 354, carbs: 4.2, fat: 0, protein: 0 },
+      { id: 'j23', catId: 'juices', name: { ar: 'قهوة مثلجة بالحليب (354 مل = 30 كارب)', en: 'Iced Coffee w/ Milk (354ml = 30g)' }, pack: { ar: 'كوب ونصف • 354 مل', en: 'Grande • 354ml (30g carbs)' }, alias: 'قهوه مثلجه حليب ستاربكس لاتيه iced latte', serving: 354, carbs: 8.5, fat: 1.5, protein: 2 },
+      { id: 'j24', catId: 'juices', name: { ar: 'لاتيه ماكياتو (236 مل = 9 كارب)', en: 'Latte Macchiato (236ml = 9g)' }, pack: { ar: 'كوب • 236 مل (9 كارب)', en: '1 cup • 236ml (9g carbs)' }, alias: 'لاتيه ماكياتو قهوه ستاربكس latte', serving: 236, carbs: 3.8, fat: 2, protein: 3 },
+      { id: 'j25', catId: 'juices', name: { ar: 'موكا شوكولاتة بيضاء مع كريمة (32 كارب)', en: 'White Chocolate Mocha w/ Whip (236ml)' }, pack: { ar: 'كوب • 236 مل (32 كارب)', en: '1 cup • 236ml (32g carbs)' }, alias: 'موكا شوكولاته بيضاء وايت موكا ستاربكس mocha', serving: 236, carbs: 13.6, fat: 5, protein: 3.5 },
+      { id: 'j26', catId: 'juices', name: { ar: 'موكا شوكولاتة بيضاء بدون كريمة (30 كارب)', en: 'White Chocolate Mocha No Whip (236ml)' }, pack: { ar: 'كوب • 236 مل (30 كارب)', en: '1 cup • 236ml (30g carbs)' }, alias: 'موكا شوكولاته بيضاء وايت موكا ستاربكس mocha', serving: 236, carbs: 12.7, fat: 3, protein: 3.5 },
+      { id: 'j27', catId: 'juices', name: { ar: 'ليموناضة الشاي الأحمر المثلج (24 كارب)', en: 'Iced Hibiscus Tea Lemonade (354ml)' }, pack: { ar: 'كوب ونصف • 354 مل (24 كارب)', en: '354ml (24g carbs)' }, alias: 'شاي مثلج ليموناضه ستاربكس iced tea', serving: 354, carbs: 6.8, fat: 0, protein: 0 },
+      { id: 'j28', catId: 'juices', name: { ar: 'سموثي مانجو وبرتقال (473 مل = 53 كارب)', en: 'Mango Orange Smoothie (473ml = 53g)' }, pack: { ar: 'كوبان • 473 مل (53 كارب)', en: '16oz • 473ml (53g carbs)' }, alias: 'سموثي مانجو برتقال ستاربكس smoothie', serving: 473, carbs: 11.2, fat: 0.5, protein: 2 },
+      { id: 'j29', catId: 'juices', name: { ar: 'سموثي الفراولة (473 مل = 60 كارب)', en: 'Strawberry Smoothie (473ml = 60g)' }, pack: { ar: 'كوبان • 473 مل (60 كارب)', en: '16oz • 473ml (60g carbs)' }, alias: 'سموثي فراوله ستاربكس smoothie', serving: 473, carbs: 12.7, fat: 0.5, protein: 2 },
       { id: 'j1', catId: 'juices', name: { ar: 'عصير سنتوب صغير (Suntop)', en: 'Suntop Juice (Small)' }, pack: { ar: 'علبة صغيرة • 125 مل', en: 'Small box • 125ml' }, alias: 'عصاير عصير برتقال suntop', serving: 125, carbs: 12.8, fat: 0, protein: 0 },
       { id: 'j2', catId: 'juices', name: { ar: 'عصير سنتوب عادي (Suntop)', en: 'Suntop Juice (Regular)' }, pack: { ar: 'علبة عادية • 250 مل', en: 'Regular box • 250ml' }, alias: 'عصاير عصير برتقال suntop', serving: 250, carbs: 13.2, fat: 0, protein: 0 },
       { id: 'j3', catId: 'juices', name: { ar: 'عصير الربيع (برتقال / تفاح)', en: 'Al Rabie Juice' }, pack: { ar: 'علبة • 200 مل', en: 'Box • 200ml' }, alias: 'عصاير عصير ربيع rabie', serving: 200, carbs: 12, fat: 0, protein: 0 },
@@ -1837,26 +2050,34 @@
       { id: 'j12', catId: 'juices', name: { ar: 'مشروب فيمتو جاهز للشرب', en: 'Vimto Ready-to-Drink' }, pack: { ar: 'علبة • 250 مل', en: 'Can/Bottle • 250ml' }, alias: 'عصير فيمتو vimto', serving: 250, carbs: 12, fat: 0, protein: 0 },
       { id: 'j13', catId: 'juices', name: { ar: 'حليب سادة / لبن رائب', en: 'Plain Milk / Laban' }, pack: { ar: 'كوب • 240 مل', en: 'Cup • 240ml' }, alias: 'حليب لبن milk laban', serving: 240, carbs: 4.8, fat: 2, protein: 3.3 },
 
-      { id: 'g1', catId: 'meals', name: { ar: 'أرز أبيض مطبوخ', en: 'Cooked White Rice' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'عيش رز rice', serving: 150, carbs: 28, fat: 0.3, protein: 2.7 },
-      { id: 'g2', catId: 'meals', name: { ar: 'مجبوس / كبسة دجاج', en: 'Chicken Machboos / Kabsa' }, pack: { ar: 'صحن متوسط • 250 جم', en: 'Medium plate • 250g' }, alias: 'كبسه مجبوس عيش kabsa', serving: 250, carbs: 25, fat: 6.5, protein: 9.5 },
-      { id: 'g3', catId: 'meals', name: { ar: 'مجبوس / كبسة لحم', en: 'Lamb Machboos / Kabsa' }, pack: { ar: 'صحن متوسط • 250 جم', en: 'Medium plate • 250g' }, alias: 'كبسه مجبوس لحم kabsa', serving: 250, carbs: 24, fat: 8.5, protein: 10 },
-      { id: 'g4', catId: 'meals', name: { ar: 'هريس مطبوخ', en: 'Cooked Harees' }, pack: { ar: 'وعاء متوسط • 200 جم', en: 'Medium bowl • 200g' }, alias: 'هريس harees', serving: 200, carbs: 18, fat: 3.5, protein: 6.5 },
-      { id: 'g5', catId: 'meals', name: { ar: 'جريش مطبوخ', en: 'Cooked Jareesh' }, pack: { ar: 'وعاء متوسط • 200 جم', en: 'Medium bowl • 200g' }, alias: 'جريش jareesh', serving: 200, carbs: 19, fat: 4, protein: 5.5 },
-      { id: 'g6', catId: 'meals', name: { ar: 'بلاليط مطبوخة', en: 'Sweet Vermicelli (Balaleet)' }, pack: { ar: 'صحن إفطار • 150 جم', en: 'Breakfast plate • 150g' }, alias: 'بلاليط balaleet', serving: 150, carbs: 35, fat: 6, protein: 5 },
-      { id: 'g7', catId: 'meals', name: { ar: 'ساندويتش شاورما دجاج', en: 'Chicken Shawarma Wrap' }, pack: { ar: 'ساندويتش • 170 جم', en: '1 wrap • 170g' }, alias: 'شاورما shawarma', serving: 170, carbs: 26, fat: 10, protein: 14 },
-      { id: 'g8', catId: 'meals', name: { ar: 'بيتزا بالجبن أو البيبروني', en: 'Cheese / Pepperoni Pizza' }, pack: { ar: 'شريحة واحدة • 110 جم', en: '1 slice • 110g' }, alias: 'بيتزا pizza', serving: 110, carbs: 33, fat: 11, protein: 12 },
-      { id: 'g9', catId: 'meals', name: { ar: 'برجر لحم مع الخبز', en: 'Beef Burger with Bun' }, pack: { ar: 'ساندويتش • 180 جم', en: '1 burger • 180g' }, alias: 'برقر برجر burger', serving: 180, carbs: 24, fat: 12, protein: 14 },
-      { id: 'g10', catId: 'meals', name: { ar: 'بطاطس مقلية (حجم وسط)', en: 'French Fries (Medium)' }, pack: { ar: 'علبة وسط • 115 جم', en: 'Medium pack • 115g' }, alias: 'بطاط شبس مقلي fries', serving: 115, carbs: 41, fat: 15, protein: 3.4 },
-      { id: 'g11', catId: 'meals', name: { ar: 'معكرونة مطبوخة', en: 'Cooked Pasta' }, pack: { ar: 'كوب مطبوخ • 150 جم', en: '1 cooked cup • 150g' }, alias: 'مكرونه باستا pasta', serving: 150, carbs: 25, fat: 0.9, protein: 5 },
-
-      { id: 'b1', catId: 'bread', name: { ar: 'خبز عربي أبيض', en: 'White Arabic Bread' }, pack: { ar: 'رغيف متوسط • 60 جم', en: '1 loaf • 60g' }, alias: 'خبز bread pita', serving: 60, carbs: 55, fat: 1.2, protein: 9 },
-      { id: 'b2', catId: 'bread', name: { ar: 'خبز عربي أسمر (بُرّ)', en: 'Whole Wheat Arabic Bread' }, pack: { ar: 'رغيف متوسط • 60 جم', en: '1 loaf • 60g' }, alias: 'خبز اسمر بر bread', serving: 60, carbs: 48, fat: 1.8, protein: 10 },
-      { id: 'b3', catId: 'bread', name: { ar: 'خبز توست أبيض (شريحة)', en: 'White Toast (1 Slice)' }, pack: { ar: 'شريحة • 28 جم', en: '1 slice • 28g' }, alias: 'توست toast', serving: 28, carbs: 49, fat: 3.2, protein: 8.8 },
-      { id: 'b4', catId: 'bread', name: { ar: 'خبز جباتي / براتا', en: 'Chapati / Paratha' }, pack: { ar: 'قرص واحد • 60 جم', en: '1 piece • 60g' }, alias: 'جباتي براتا chapati', serving: 60, carbs: 46, fat: 12, protein: 7 },
-      { id: 'b5', catId: 'bread', name: { ar: 'تمر خلاص أو سكري (3 حبات)', en: 'Dates (3 pitted pcs)' }, pack: { ar: '3 حبات منزوعة النوى • 24 جم', en: '3 pitted • 24g' }, alias: 'تمر رطب dates', serving: 24, carbs: 75, fat: 0.2, protein: 1.8 },
-      { id: 'b6', catId: 'bread', name: { ar: 'تفاح متوسط', en: 'Medium Apple' }, pack: { ar: 'حبة متوسطة • 150 جم', en: '1 medium • 150g' }, alias: 'تفاحه apple', serving: 150, carbs: 14, fat: 0.2, protein: 0.3 },
-      { id: 'b7', catId: 'bread', name: { ar: 'موز متوسط', en: 'Medium Banana' }, pack: { ar: 'حبة مقشّرة • 115 جم', en: '1 peeled • 115g' }, alias: 'موزه banana', serving: 115, carbs: 23, fat: 0.3, protein: 1.1 },
-      { id: 'b8', catId: 'bread', name: { ar: 'برتقال متوسط', en: 'Medium Orange' }, pack: { ar: 'حبة مقشّرة • 130 جم', en: '1 peeled • 130g' }, alias: 'برتقاله orange', serving: 130, carbs: 12, fat: 0.1, protein: 0.9 }
+      // === 8. FAST FOOD, BROASTED & TEXAS CHICKEN (OFFICIAL PDF) ===
+      { id: 'r1', catId: 'restaurants', name: { ar: 'بروستد — قطعة صدر (12 كارب)', en: 'Broasted Chicken Breast (12g)' }, pack: { ar: 'قطعة واحدة • 150 جم (12 كارب)', en: '1 piece • 150g (12g carbs)' }, alias: 'بروستد بروست دجاج مقلي صدر broasted', serving: 150, carbs: 8.0, fat: 12, protein: 25 },
+      { id: 'r2', catId: 'restaurants', name: { ar: 'بروستد — قطعة فخذ (10 كارب)', en: 'Broasted Chicken Thigh (10g)' }, pack: { ar: 'قطعة واحدة • 130 جم (10 كارب)', en: '1 piece • 130g (10g carbs)' }, alias: 'بروستد بروست دجاج مقلي فخذ broasted', serving: 130, carbs: 7.7, fat: 16, protein: 20 },
+      { id: 'r3', catId: 'restaurants', name: { ar: 'بروستد — قطعة ساق (8 كارب)', en: 'Broasted Drumstick (8g)' }, pack: { ar: 'قطعة واحدة • 95 جم (8 كارب)', en: '1 piece • 95g (8g carbs)' }, alias: 'بروستد بروست دجاج مقلي ساق broasted', serving: 95, carbs: 8.4, fat: 13, protein: 19 },
+      { id: 'r4', catId: 'restaurants', name: { ar: 'بروستد — قطعة جناح (6 كارب)', en: 'Broasted Chicken Wing (6g)' }, pack: { ar: 'قطعة واحدة • 80 جم (6 كارب)', en: '1 piece • 80g (6g carbs)' }, alias: 'بروستد بروست دجاج مقلي جناح broasted', serving: 80, carbs: 7.5, fat: 15, protein: 18 },
+      { id: 'r5', catId: 'restaurants', name: { ar: 'كاتشب (ظرف 3 كارب / ملعقة 5 كارب)', en: 'Ketchup (1 Packet = 3g / 1 tbsp = 5g)' }, pack: { ar: 'ظرف واحد • 10 جم (3 كارب)', en: '1 packet • 10g (3g carbs)' }, alias: 'كاتشب صوص ketchup', serving: 10, carbs: 30, fat: 0, protein: 1 },
+      { id: 'tx1', catId: 'restaurants', name: { ar: 'تكساس تشيكن — صدر عادي', en: 'Texas Chicken Breast (Original)' }, pack: { ar: 'قطعة • 185 جم (16.1 كارب)', en: '1 pc • 185g (16.1g carbs)' }, alias: 'تكساس تشيكن دجاج صدر texas chicken', serving: 185, carbs: 8.7, fat: 8.5, protein: 24.3 },
+      { id: 'tx2', catId: 'restaurants', name: { ar: 'تكساس تشيكن — صدر سبايسي', en: 'Texas Chicken Breast (Spicy)' }, pack: { ar: 'قطعة • 196 جم (21 كارب)', en: '1 pc • 196g (21.0g carbs)' }, alias: 'تكساس تشيكن دجاج سبايسي حار texas chicken', serving: 196, carbs: 10.7, fat: 11.7, protein: 21.7 },
+      { id: 'tx3', catId: 'restaurants', name: { ar: 'تكساس تشيكن — فخذ عادي', en: 'Texas Chicken Thigh (Original)' }, pack: { ar: 'قطعة • 138 جم (10.5 كارب)', en: '1 pc • 138g (10.5g carbs)' }, alias: 'تكساس تشيكن دجاج فخذ texas chicken', serving: 138, carbs: 7.6, fat: 16.9, protein: 21.4 },
+      { id: 'tx4', catId: 'restaurants', name: { ar: 'تكساس تشيكن — فخذ سبايسي', en: 'Texas Chicken Thigh (Spicy)' }, pack: { ar: 'قطعة • 143 جم (14.7 كارب)', en: '1 pc • 143g (14.7g carbs)' }, alias: 'تكساس تشيكن دجاج سبايسي texas chicken', serving: 143, carbs: 10.3, fat: 17.5, protein: 18.4 },
+      { id: 'tx5', catId: 'restaurants', name: { ar: 'تكساس تشيكن — ساق عادي', en: 'Texas Chicken Drumstick (Original)' }, pack: { ar: 'قطعة • 93 جم (8.3 كارب)', en: '1 pc • 93g (8.3g carbs)' }, alias: 'تكساس تشيكن دجاج ساق texas chicken', serving: 93, carbs: 8.9, fat: 12.9, protein: 20.8 },
+      { id: 'tx6', catId: 'restaurants', name: { ar: 'تكساس تشيكن — جناح عادي', en: 'Texas Chicken Wing (Original)' }, pack: { ar: 'قطعة • 160 جم (16.2 كارب)', en: '1 pc • 160g (16.2g carbs)' }, alias: 'تكساس تشيكن دجاج جناح texas chicken', serving: 160, carbs: 10.1, fat: 15.4, protein: 21.2 },
+      { id: 'tx7', catId: 'restaurants', name: { ar: 'تكساس تشيكن — تندر دجاج (قطعة)', en: 'Texas Chicken Tender (1 pc)' }, pack: { ar: 'قطعة • 43 جم (10 كارب)', en: '1 pc • 43g (10.0g carbs)' }, alias: 'تكساس تشيكن تندر ستربس texas tender', serving: 43, carbs: 23.3, fat: 10.5, protein: 20.0 },
+      { id: 'tx8', catId: 'restaurants', name: { ar: 'تكساس تشيكن — كلاسيك برجر', en: 'Texas Classic Burger' }, pack: { ar: 'برجر • 127 جم (40.9 كارب)', en: '1 burger • 127g (40.9g carbs)' }, alias: 'تكساس تشيكن برجر برقر texas burger', serving: 127, carbs: 32.2, fat: 11.3, protein: 10.8 },
+      { id: 'tx9', catId: 'restaurants', name: { ar: 'تكساس تشيكن — مكسيكانا برجر', en: 'Texas Mexicana Burger' }, pack: { ar: 'برجر • 243 جم (68.8 كارب)', en: '1 burger • 243g (68.8g carbs)' }, alias: 'تكساس تشيكن مكسيكانا برجر texas burger', serving: 243, carbs: 28.3, fat: 9.9, protein: 9.5 },
+      { id: 'tx10', catId: 'restaurants', name: { ar: 'تكساس تشيكن — سبايسي تكس سوبريم', en: 'Texas Spicy Tex Supreme' }, pack: { ar: 'برجر • 225 جم (46.4 كارب)', en: '1 burger • 225g (46.4g carbs)' }, alias: 'تكساس تشيكن سوبريم برجر texas burger', serving: 225, carbs: 20.6, fat: 14.6, protein: 10.1 },
+      { id: 'tx11', catId: 'restaurants', name: { ar: 'تكساس تشيكن — زستي كرانش برجر', en: 'Texas Zesty Crunch Burger' }, pack: { ar: 'برجر • 142 جم (40 كارب)', en: '1 burger • 142g (40.0g carbs)' }, alias: 'تكساس تشيكن كرانش برجر texas burger', serving: 142, carbs: 28.2, fat: 11.4, protein: 13.4 },
+      { id: 'tx12', catId: 'restaurants', name: { ar: 'تكساس تشيكن — تكس راب عادي', en: 'Texas Tex Wrap (Original)' }, pack: { ar: 'راب • 239 جم (61.4 كارب)', en: '1 wrap • 239g (61.4g carbs)' }, alias: 'تكساس تشيكن راب تورتيلا texas wrap', serving: 239, carbs: 25.7, fat: 14.0, protein: 10.4 },
+      { id: 'tx13', catId: 'restaurants', name: { ar: 'تكساس تشيكن — تندر راب عادي', en: 'Texas Tender Wrap (Original)' }, pack: { ar: 'راب • 117 جم (36 كارب)', en: '1 wrap • 117g (36.0g carbs)' }, alias: 'تكساس تشيكن تندر راب texas wrap', serving: 117, carbs: 30.8, fat: 11.5, protein: 9.1 },
+      { id: 'tx14', catId: 'restaurants', name: { ar: 'تكساس تشيكن — بطاطس عادي (R)', en: 'Texas Chicken Fries (Regular)' }, pack: { ar: 'عادي • 98 جم (24.2 كارب)', en: 'Regular • 98g (24.2g carbs)' }, alias: 'تكساس تشيكن بطاط بطاطس مقليه texas fries', serving: 98, carbs: 24.7, fat: 13.4, protein: 1.9 },
+      { id: 'tx15', catId: 'restaurants', name: { ar: 'تكساس تشيكن — بطاطس كبير (L)', en: 'Texas Chicken Fries (Large)' }, pack: { ar: 'كبير • 143 جم (35.3 كارب)', en: 'Large • 143g (35.3g carbs)' }, alias: 'تكساس تشيكن بطاط بطاطس مقليه texas fries', serving: 143, carbs: 24.7, fat: 13.4, protein: 1.9 },
+      { id: 'tx16', catId: 'restaurants', name: { ar: 'تكساس تشيكن — بسكويت عسل وزبدة', en: 'Texas Honey-Butter Biscuit' }, pack: { ar: 'قطعة • 50 جم (22.3 كارب)', en: '1 biscuit • 50g (22.3g carbs)' }, alias: 'تكساس تشيكن بسكويت عسل زبده texas biscuit', serving: 50, carbs: 44.6, fat: 22.4, protein: 4.6 },
+      { id: 'tx17', catId: 'restaurants', name: { ar: 'تكساس تشيكن — بطاطس مهروسة (R)', en: 'Texas Mashed Potatoes (R)' }, pack: { ar: 'عادي • 83 جم (9.9 كارب)', en: 'Regular • 83g (9.9g carbs)' }, alias: 'تكساس تشيكن بطاطس مهروسه ماش بوتيتو texas', serving: 83, carbs: 11.9, fat: 0.7, protein: 1.2 },
+      { id: 'tx18', catId: 'restaurants', name: { ar: 'تكساس تشيكن — كولسلو (R)', en: 'Texas Coleslaw (R)' }, pack: { ar: 'عادي • 70 جم (9.3 كارب)', en: 'Regular • 70g (9.3g carbs)' }, alias: 'تكساس تشيكن سلطه كولسلو texas coleslaw', serving: 70, carbs: 13.3, fat: 7.6, protein: 1.3 },
+      { id: 'tx19', catId: 'restaurants', name: { ar: 'تكساس تشيكن — ناجتس (8 قطع)', en: 'Texas Chicken Nuggets (8 pcs)' }, pack: { ar: '8 قطع • 160 جم (22.6 كارب)', en: '8 pcs • 160g (22.6g carbs)' }, alias: 'تكساس تشيكن ناجتس texas nuggets', serving: 160, carbs: 14.1, fat: 7.2, protein: 10.3 },
+      { id: 'tx20', catId: 'restaurants', name: { ar: 'تكساس تشيكن — هلابينو بومبرز', en: 'Texas Jalapeno Bombers' }, pack: { ar: 'علبة • 129 جم (36.3 كارب)', en: 'Serving • 129g (36.3g carbs)' }, alias: 'تكساس تشيكن هلابينو جبن texas', serving: 129, carbs: 28.1, fat: 8.0, protein: 7.7 },
+      { id: 'tx21', catId: 'restaurants', name: { ar: 'تكساس تشيكن — صحن أرز بترميلك', en: 'Texas Buttermilk Rice Bowl' }, pack: { ar: 'صحن • 256 جم (65 كارب)', en: 'Bowl • 256g (65.0g carbs)' }, alias: 'تكساس تشيكن رز بترميلك texas rice', serving: 256, carbs: 25.4, fat: 5.8, protein: 6.8 },
+      { id: 'tx22', catId: 'restaurants', name: { ar: 'تكساس تشيكن — صوص هاني بتر / باربكيو', en: 'Texas Honey-Butter / BBQ Dip' }, pack: { ar: 'علبة صوص • 25 جم (≈8.4–16.4 كارب)', en: 'Dip • 25g (BBQ 8.4g)' }, alias: 'تكساس تشيكن صوص باربكيو عسل texas sauce', serving: 25, carbs: 33.6, fat: 0, protein: 1.2 }
     ];
 
     // ==================== STATE & STORAGE (PRESERVES v6 USER DATA) ====================
@@ -1897,6 +2118,7 @@
       labelBasis: '100g',
       fpuPct: 50,
       selectedCatId: 'all',
+      mealCatId: 'all',
       mealInputMode: 'list',
       selectedMealFoodId: 'g1',
       calcMealUsePlate: false,
@@ -1918,9 +2140,9 @@
     const VIEW_META = {
       'home':             { parent: null,          nav: 'home',    titleKey: 'appTitle' },
       'calc-hub':         { parent: 'home',        nav: 'calc',    titleKey: 'secCalcTitle' },
-      'calc-meal':        { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeMeal' },
-      'calc-quick':       { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeQuick' },
-      'calc-correction':  { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeCorr' },
+      'calc-meal':        { parent: 'home',        nav: 'calc',    titleKey: 'secCalcTitle' },
+      'calc-quick':       { parent: 'home',        nav: 'calc',    titleKey: 'modeQuick' },
+      'calc-correction':  { parent: 'home',        nav: 'calc',    titleKey: 'modeCorr' },
       'food-hub':         { parent: 'home',        nav: 'food',    titleKey: 'secFoodTitle' },
       'food-catalog':     { parent: 'food-hub',    nav: 'food',    titleKey: 'subCatalog' },
       'food-label':       { parent: 'food-hub',    nav: 'food',    titleKey: 'subLabel' },
@@ -1962,7 +2184,7 @@
 
       // Refresh view-specific content
       if (viewId === 'home') renderHomeSummary();
-      else if (viewId === 'calc-meal') { populateMealFoodSelect(); renderCalcMealPlate(); calculateMeal(); }
+      else if (viewId === 'calc-meal') { renderMealCatPills(); populateMealFoodSelect(); renderCalcMealPlate(); calculateMeal(); }
       else if (viewId === 'calc-quick') calculateQuick();
       else if (viewId === 'calc-correction') calculateCorrection();
       else if (viewId === 'food-hub') renderMealPlate();
@@ -2049,6 +2271,7 @@
 
       Array.from(document.getElementById('cp-step').options).forEach(opt => { opt.textContent = tr('stepOption', opt.value); });
 
+      renderMealCatPills();
       populateMealFoodSelect();
       setLabelBasis(state.labelBasis);
       renderHomeSummary();
@@ -2156,12 +2379,36 @@
       calculateMeal();
     }
 
+    function applyQuickScalePct(pct) {
+      document.getElementById('meal-manual-carbs100').value = pct;
+      calculateMeal();
+      showToast(`${pct}% (×${(pct / 100).toFixed(2)})`);
+    }
+
+    function renderMealCatPills() {
+      const box = document.getElementById('meal-cat-pills');
+      if (!box) return;
+      const cats = CATEGORIES_META.filter(c => c.id !== 'custom' || state.customFoods.length > 0);
+      box.innerHTML = cats.map(c => {
+        const act = c.id === state.mealCatId;
+        return `<button type="button" onclick="selectMealCat('${c.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1 transition-colors ${act ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'}"><span>${c.icon}</span><span>${escapeHtml(c[state.lang])}</span></button>`;
+      }).join('');
+    }
+
+    function selectMealCat(id) {
+      state.mealCatId = id;
+      document.getElementById('meal-food-filter').value = '';
+      renderMealCatPills();
+      populateMealFoodSelect();
+    }
+
     function populateMealFoodSelect() {
       const sel = document.getElementById('meal-food-select');
       if (!sel) return;
       const q = (document.getElementById('meal-food-filter')?.value || '').trim().toLowerCase();
       const foods = allFoods().filter(f => {
-        if (!q) return true;
+        const catOk = q ? true : (state.mealCatId === 'all' || f.catId === state.mealCatId);
+        if (!q) return catOk;
         return `${loc(f.name)} ${f.name.ar||''} ${f.name.en||''} ${loc(f.pack)} ${f.alias||''}`.toLowerCase().includes(q);
       });
 
@@ -2171,16 +2418,17 @@
         return;
       }
 
-      const catOrder = ['meals', 'chips', 'chocolate', 'juices', 'bread', 'custom'];
+      const catOrder = ['fruits', 'meals', 'bakery', 'icecream', 'chocolate', 'chips', 'juices', 'restaurants', 'custom'];
       let html = '';
       catOrder.forEach(catId => {
         const items = foods.filter(f => f.catId === catId);
         if (!items.length) return;
         const meta = CATEGORIES_META.find(c => c.id === catId);
         const label = meta ? `${meta.icon} ${meta[state.lang]}` : catId;
-        html += `<optgroup label="${escapeHtml(label)}">` + items.map(f =>
-          `<option value="${f.id}">${escapeHtml(loc(f.name))} (${formatNum(f.carbs, 1)}${tr('gramShort')}/100${tr('gramShort')})</option>`
-        ).join('') + `</optgroup>`;
+        html += `<optgroup label="${escapeHtml(label)}">` + items.map(f => {
+          const factor = (f.carbs / 100).toFixed(2);
+          return `<option value="${f.id}">${escapeHtml(loc(f.name))} — ×${factor}</option>`;
+        }).join('') + `</optgroup>`;
       });
       sel.innerHTML = html;
 
@@ -2334,7 +2582,8 @@
           itemNameAr = f.name.ar || '';
           itemNameEn = f.name.en || '';
           const fatPack = Math.round((weight * (f.fat || 0)) / 100);
-          document.getElementById('meal-food-meta').innerHTML = `<span>${escapeHtml(tr('mealFoodMetaText', formatNum(f.carbs, 1), formatNum(f.serving, 1)))}</span>${fatPack >= 8 ? `<span class="text-[var(--warning)] font-bold">${escapeHtml(tr('fatBadge', fatPack))}</span>` : ''}`;
+          const factorStr = (f.carbs / 100).toFixed(2);
+          document.getElementById('meal-food-meta').innerHTML = `<span>${escapeHtml(tr('mealFoodMetaText', formatNum(f.carbs, 1), formatNum(f.serving, 1), factorStr))}</span>${fatPack >= 8 ? `<span class="text-[var(--warning)] font-bold">${escapeHtml(tr('fatBadge', fatPack))}</span>` : ''}`;
         }
       } else {
         itemCarbs100 = Math.max(0, parseFloat(document.getElementById('meal-manual-carbs100').value) || 0);
@@ -2361,9 +2610,10 @@
         summaryEn = namesEn;
       } else {
         baseCarbs = singleCarbs;
+        const factorDisplay = (itemCarbs100 / 100).toFixed(2);
         carbsFormula = isEn
-          ? `Carbs: (<span class="num">${formatNum(weight, 1)}g × ${formatNum(itemCarbs100, 1)}</span>) ÷ 100 = <span class="num">${baseCarbs.toFixed(1)}g</span>`
-          : `الكارب: (<span class="num">${formatNum(weight, 1)} جم × ${formatNum(itemCarbs100, 1)}</span>) ÷ 100 = <span class="num">${baseCarbs.toFixed(1)}</span> جم`;
+          ? `Carbs: <span class="num">${formatNum(weight, 1)}g × ${factorDisplay} = ${baseCarbs.toFixed(1)}g</span>`
+          : `الكارب: <span class="num">${formatNum(weight, 1)} جم × ${factorDisplay} = ${baseCarbs.toFixed(1)}</span> جم`;
         summaryAr = `${itemNameAr} (${formatNum(weight, 0)} جم)`;
         summaryEn = `${itemNameEn} (${formatNum(weight, 0)}g)`;
       }
@@ -2626,17 +2876,19 @@
       state.customFoods.unshift({ id: 'cf_' + Date.now(), catId: 'custom', name: { ar: name, en: name }, pack: { ar: `حصة • ${serving} جم`, en: `Pack • ${serving}g` }, serving, carbs: (packCarbs / serving) * 100, fat: 0, protein: 0, custom: true });
       saveJson(STORAGE_KEYS.customFoods, state.customFoods);
       document.getElementById('cf-name').value = ''; document.getElementById('cf-serving').value = ''; document.getElementById('cf-pack-carbs').value = '';
-      toggleCustomFoodForm(); state.selectedCatId = 'custom'; renderFoodCategories(); renderFoodCatalog(); populateMealFoodSelect();
+      toggleCustomFoodForm(); state.selectedCatId = 'custom'; renderFoodCategories(); renderFoodCatalog(); renderMealCatPills(); populateMealFoodSelect();
       showToast(state.lang === 'en' ? `Saved ${name}` : `تم حفظ «${name}»`);
     }
-    function deleteCustomFood(id) { state.customFoods = state.customFoods.filter(f => f.id !== id); saveJson(STORAGE_KEYS.customFoods, state.customFoods); if (!state.customFoods.length && state.selectedCatId === 'custom') state.selectedCatId = 'all'; renderFoodCategories(); renderFoodCatalog(); populateMealFoodSelect(); }
+    function deleteCustomFood(id) { state.customFoods = state.customFoods.filter(f => f.id !== id); saveJson(STORAGE_KEYS.customFoods, state.customFoods); if (!state.customFoods.length) { if (state.selectedCatId === 'custom') state.selectedCatId = 'all'; if (state.mealCatId === 'custom') state.mealCatId = 'all'; } renderFoodCategories(); renderFoodCatalog(); renderMealCatPills(); populateMealFoodSelect(); }
     function sendSingleFoodToCalc(id) {
       const f = allFoods().find(x => x.id === id);
       if (!f) return;
       state.selectedMealFoodId = f.id;
+      state.mealCatId = f.catId || 'all';
       state.calcMealUsePlate = false;
       document.getElementById('meal-food-filter').value = '';
       setMealInputMode('list');
+      renderMealCatPills();
       populateMealFoodSelect();
       document.getElementById('meal-food-select').value = f.id;
       document.getElementById('meal-food-weight').value = f.serving || 100;
