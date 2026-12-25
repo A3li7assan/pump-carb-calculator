@@ -223,13 +223,13 @@
 
         <!-- 2 Live Status Chips -->
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <button type="button" onclick="navigate('calc-ratio')" class="p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center gap-2 text-align-start transition-colors">
+          <button type="button" onclick="navigate('calc-meal')" class="p-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center gap-2 text-align-start transition-colors">
             <span class="w-8 h-8 rounded-xl tint-primary flex items-center justify-center shrink-0">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/></svg>
             </span>
             <div class="min-w-0">
               <div class="text-[var(--muted-foreground)] truncate" data-i18n="quickCalcLabel">حساب سريع</div>
-              <div class="font-bold text-[var(--foreground)] truncate" data-i18n="quickCalcCta">احسب كارب وجبتك</div>
+              <div class="font-bold text-[var(--foreground)] truncate" data-i18n="quickCalcCta">احسب جرعة وجبتك</div>
             </div>
           </button>
 
@@ -265,7 +265,7 @@
           </div>
           <div>
             <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]" data-i18n="secCalcTitle">حاسبة المضخة</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secCalcDesc">تعديل الكارب، تحويل الوحدات، والتصحيح</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug" data-i18n="secCalcDesc">الوجبة بالوزن، جرعة الأنسولين، والتصحيح</p>
           </div>
         </button>
 
@@ -325,27 +325,25 @@
       </div>
 
       <div class="space-y-2.5">
-        <button type="button" onclick="navigate('calc-ratio')" class="card-interactive w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 text-align-start soft-shadow">
+        <button type="button" onclick="navigate('calc-meal')" class="card-interactive w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 text-align-start soft-shadow">
           <div class="flex items-center gap-3.5 min-w-0">
-            <span class="w-12 h-12 rounded-2xl tint-primary flex items-center justify-center shrink-0">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-            </span>
+            <span class="w-12 h-12 rounded-2xl tint-primary flex items-center justify-center text-2xl shrink-0">🍽️</span>
             <div class="min-w-0">
-              <div class="text-sm font-bold text-[var(--foreground)]" data-i18n="modeRatio">تعديل الكارب حسب المعامل</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5" data-i18n="modeRatioSub">عند اختلاف المعامل المطلوب (رياضة / مرض / مقاومة) عن معامل المضخة</div>
+              <div class="text-sm font-bold text-[var(--foreground)]" data-i18n="modeMeal">حاسبة الوجبة والجرعة (بالنوع والوزن)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5" data-i18n="modeMealSub">اختر نوع الطعام وأدخل وزنه بالجرام لتحصل على الكارب وجرعة الأنسولين للمضخة</div>
             </div>
           </div>
           <svg class="flip-rtl shrink-0 text-[var(--muted-foreground)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
         </button>
 
-        <button type="button" onclick="navigate('calc-units')" class="card-interactive w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 text-align-start soft-shadow">
+        <button type="button" onclick="navigate('calc-quick')" class="card-interactive w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex items-center justify-between gap-3 text-align-start soft-shadow">
           <div class="flex items-center gap-3.5 min-w-0">
             <span class="w-12 h-12 rounded-2xl tint-blue flex items-center justify-center shrink-0">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/></svg>
             </span>
             <div class="min-w-0">
-              <div class="text-sm font-bold text-[var(--foreground)]" data-i18n="modeUnits">تحويل الوحدات إلى كارب</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5" data-i18n="modeUnitsSub">عندما تعرف عدد وحدات الأنسولين وتريد الكارب المكافئ للمضخة</div>
+              <div class="text-sm font-bold text-[var(--foreground)]" data-i18n="modeQuick">حاسبة سريعة (الكارب ← الأنسولين)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5" data-i18n="modeQuickSub">إذا كنت تعرف إجمالي جرامات الكارب جاهزاً وتريد معرفة جرعة الأنسولين فوراً</div>
             </div>
           </div>
           <svg class="flip-rtl shrink-0 text-[var(--muted-foreground)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
@@ -366,125 +364,219 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 1B: RATIO ADJUSTMENT CALCULATOR ==================== -->
-    <section id="view-calc-ratio" class="hidden fade-in space-y-4">
+    <!-- ==================== VIEW 1B: MEAL FOOD + WEIGHT -> CARBS & INSULIN CALCULATOR ==================== -->
+    <section id="view-calc-meal" class="hidden fade-in space-y-4">
+      <!-- Switch banner if user has items in Meal Portion while previewing a single food -->
+      <div id="meal-plate-switch-bar" class="hidden px-3.5 py-2.5 rounded-2xl tint-amber border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+        <span id="meal-plate-switch-text" class="font-semibold"></span>
+        <button type="button" onclick="usePlateInMealCalc()" class="px-3 py-1.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-bold shrink-0" data-i18n="usePortionBtn">احسب الحصة كاملة</button>
+      </div>
+
+      <!-- Active Multi-Item Meal Portion List (when calculating multiple items together) -->
+      <div id="calc-meal-plate-box" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3 soft-shadow">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl tint-primary flex items-center justify-center text-sm">🍽️</span>
+            <span class="text-sm font-bold text-[var(--foreground)]" data-i18n="mealItemsActiveTitle">أصناف الوجبة الحالية</span>
+            <span id="calc-meal-plate-count" class="px-2 py-0.5 rounded-lg tint-primary text-xs font-bold num">0</span>
+          </div>
+          <button type="button" onclick="clearMealPlateFromCalc()" class="text-xs font-semibold text-[var(--error)] hover:underline" data-i18n="clearAll">مسح الكل</button>
+        </div>
+        <div id="calc-meal-plate-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+      </div>
+
+      <!-- Main Food Type + Weight Input Card -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-5 space-y-4 soft-shadow">
-        <div class="space-y-1.5">
+        <!-- Input Mode Toggle: Food List vs Manual per 100g -->
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblStep1Food">1. نوع الطعام</label>
+          <button type="button" onclick="navigate('food-catalog')" class="text-xs font-bold text-[var(--link)] hover:underline" data-i18n="browseFoodsGuide">تصفّح دليل الأطعمة</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button type="button" id="btn-meal-src-list" onclick="setMealInputMode('list')" class="py-2 px-3 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold transition-colors" data-i18n="mealSrcList">من قائمة الأطعمة</button>
+          <button type="button" id="btn-meal-src-manual" onclick="setMealInputMode('manual')" class="py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold transition-colors" data-i18n="mealSrcManual">إدخال يدوي (لكل 100 جم)</button>
+        </div>
+
+        <!-- Food List Picker -->
+        <div id="meal-src-list-wrap" class="space-y-2.5">
+          <div class="relative">
+            <input id="meal-food-filter" type="text" oninput="populateMealFoodSelect()" placeholder="ابحث عن طعام... (أرز، كبسة، شيبس عمان، سنيكرز، سنتوب...)"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <select id="meal-food-select" onchange="onMealFoodSelectChange()"
+            class="w-full px-3.5 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm font-bold text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+          <div id="meal-food-meta" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-1.5"></div>
+        </div>
+
+        <!-- Manual per 100g Inputs -->
+        <div id="meal-src-manual-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="meal-manual-name" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="mealManualNameLbl">اسم الطعام (اختياري)</label>
+            <input id="meal-manual-name" type="text" oninput="calculateMeal()" placeholder="مثلاً: بسكويت / معكرونة"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm font-semibold focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="space-y-1">
+            <label for="meal-manual-carbs100" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="lblCarbsPer100">الكارب لكل 100 جم</label>
+            <input id="meal-manual-carbs100" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="28" oninput="calculateMeal()"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-bold num focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+        </div>
+
+        <!-- Step 2: Weight in Grams / ml -->
+        <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between gap-2">
-            <label for="input-actual-carbs" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblActualCarbs">1. الكارب الفعلي في الوجبة (جرام)</label>
-            <button type="button" onclick="navigate('food-catalog')" class="text-xs font-bold text-[var(--link)] hover:underline" data-i18n="pickFromFoods">اختر من دليل الأطعمة</button>
+            <label for="meal-food-weight" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblStep2Weight">2. وزن الطعام (جرام / مل)</label>
+            <span id="meal-item-preview" class="text-xs font-bold text-[var(--primary)] num">42 جم كارب</span>
           </div>
           <div class="flex items-center gap-2">
-            <input id="input-actual-carbs" type="number" inputmode="decimal" min="0" step="0.5" value="45" oninput="calculateRatio()"
+            <input id="meal-food-weight" type="number" inputmode="decimal" min="0" step="5" value="150" oninput="calculateMeal()"
               class="w-full px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
-            <button type="button" onclick="nudge('input-actual-carbs', -5, calculateRatio)" class="px-3.5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">-5</button>
-            <button type="button" onclick="nudge('input-actual-carbs', 5, calculateRatio)" class="px-3.5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">+5</button>
+            <button type="button" onclick="nudge('meal-food-weight', -25, calculateMeal)" class="px-3 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">-25</button>
+            <button type="button" onclick="nudge('meal-food-weight', 25, calculateMeal)" class="px-3 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">+25</button>
           </div>
-          <div id="fpu-carry-box" class="hidden flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl tint-primary text-xs font-medium">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="chk-include-fpu" type="checkbox" onchange="calculateRatio()" class="accent-[var(--primary)] w-4 h-4" />
-              <span><span data-i18n="fpuIncludedPrefix">مضاف كارب الدهون والبروتين</span> (<span id="fpu-carry-val" class="font-bold num">0</span> <span data-i18n="gramShort">جم</span>)</span>
-            </label>
-            <button type="button" onclick="clearCarriedFpu()" class="underline" data-i18n="removeBtn">إزالة</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="input-pump-icr" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblPumpIcr">2. معامل الكارب في المضخة</label>
-              <button type="button" onclick="syncPumpIcrFromSchedule()" class="text-xs font-semibold text-[var(--link)] hover:underline" data-i18n="autoByTime">تلقائي</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setMealWeightMultiplier(0.5)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num">×0.5</button>
+              <button type="button" onclick="setMealWeightMultiplier(1)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num" data-i18n="stdServingBtn">حصة 1×</button>
+              <button type="button" onclick="setMealWeightMultiplier(2)" class="px-2.5 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold num">×2</button>
             </div>
-            <div class="relative flex items-center">
-              <span class="absolute inset-start-3 text-xs font-semibold text-[var(--muted-foreground)] pointer-events-none num">1 :</span>
-              <input id="input-pump-icr" type="number" inputmode="decimal" min="0.5" step="0.5" value="10" oninput="calculateRatio()"
-                class="w-full px-ratio-input py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
-              <span class="absolute inset-end-3 text-xs text-[var(--muted-foreground)] pointer-events-none" data-i18n="gramShort">جم</span>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="input-desired-icr" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblDesiredIcr">3. المعامل المطلوب الآن</label>
-              <span id="ratio-diff-label" class="text-xs font-bold text-[var(--primary)]"></span>
-            </div>
-            <div class="relative flex items-center">
-              <span class="absolute inset-start-3 text-xs font-semibold text-[var(--muted-foreground)] pointer-events-none num">1 :</span>
-              <input id="input-desired-icr" type="number" inputmode="decimal" min="0.5" step="0.5" value="8" oninput="calculateRatio()"
-                class="w-full px-ratio-input py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
-              <span class="absolute inset-end-3 text-xs text-[var(--muted-foreground)] pointer-events-none" data-i18n="gramShort">جم</span>
-            </div>
+            <button type="button" onclick="addCurrentFoodToMeal()" class="px-3.5 py-1.5 rounded-xl tint-primary border border-[var(--border)] text-xs font-bold hover:opacity-90" data-i18n="addThisToMealBtn">+ أضف الصنف لوجبتك</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="applyPreset(0.8)" class="py-2 px-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors" data-i18n="presetStronger">أقوى (مقاومة/مرض)</button>
-          <button type="button" onclick="applyPreset(1.0)" class="py-2 px-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors" data-i18n="presetSame">مطابق للمضخة</button>
-          <button type="button" onclick="applyPreset(1.25)" class="py-2 px-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors" data-i18n="presetLighter">أخف (نشاط/رياضة)</button>
+        <!-- Optional FPU carry box -->
+        <div id="fpu-carry-box" class="hidden flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl tint-primary text-xs font-medium">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chk-include-fpu" type="checkbox" onchange="calculateMeal()" class="accent-[var(--primary)] w-4 h-4" />
+            <span><span data-i18n="fpuIncludedPrefix">مضاف كارب الدهون والبروتين</span> (<span id="fpu-carry-val" class="font-bold num">0</span> <span data-i18n="gramShort">جم</span>)</span>
+          </label>
+          <button type="button" onclick="clearCarriedFpu()" class="underline" data-i18n="removeBtn">إزالة</button>
+        </div>
+
+        <!-- Step 3: Active Carb Ratio (ICR) -->
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2">
+            <label for="meal-calc-icr" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblStep3Icr">3. معامل الكارب (جرام لكل وحدة أنسولين)</label>
+            <button type="button" onclick="syncPumpIcrFromSchedule()" class="text-xs font-semibold text-[var(--link)] hover:underline" data-i18n="autoByTime">تلقائي</button>
+          </div>
+          <div class="relative flex items-center">
+            <span class="absolute inset-start-3 text-xs font-semibold text-[var(--muted-foreground)] pointer-events-none num">1 :</span>
+            <input id="meal-calc-icr" type="number" inputmode="decimal" min="0.5" step="0.5" value="10" oninput="calculateMeal()"
+              class="w-full px-ratio-input py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
+            <span class="absolute inset-end-3 text-xs text-[var(--muted-foreground)] pointer-events-none" data-i18n="gramShort">جم</span>
+          </div>
+        </div>
+
+        <!-- Optional BG Correction + IOB Accordion -->
+        <div class="pt-1">
+          <label class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] cursor-pointer text-xs">
+            <span class="flex items-center gap-2 font-bold text-[var(--foreground)]">
+              <input id="meal-include-bg" type="checkbox" onchange="toggleMealBgBox()" class="accent-[var(--primary)] w-4 h-4" />
+              <span data-i18n="includeBgCorrectionLbl">إضافة قراءة السكر الحالية للتصحيح (اختياري)</span>
+            </span>
+            <span id="meal-bg-badge" class="text-[var(--muted-foreground)] num"></span>
+          </label>
+          <div id="meal-bg-fields" class="hidden grid grid-cols-2 gap-3 mt-2.5">
+            <div class="space-y-1">
+              <label for="meal-bg-now" class="text-xs font-semibold text-[var(--muted-foreground)]">
+                <span data-i18n="currentBgLabel">السكر الحالي</span> (<span id="meal-bg-unit" class="num">mg/dL</span>)
+              </label>
+              <input id="meal-bg-now" type="number" inputmode="decimal" min="0" step="1" placeholder="140" oninput="calculateMeal()"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-bold num focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <label for="meal-iob-now" class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="iobNowLabel">الأنسولين النشط (IOB)</label>
+              <input id="meal-iob-now" type="number" inputmode="decimal" min="0" step="0.1" value="0" oninput="calculateMeal()"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-bold num focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Result Card (Ratio) -->
+      <!-- Hero Dual Result Card: Insulin Dose + Carbs to Enter in Pump -->
       <div class="hero-surface border rounded-3xl p-5 space-y-4 soft-shadow">
-        <div class="text-center space-y-1.5">
+        <div class="text-center">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full tint-primary text-xs font-bold">
-            <span data-i18n="enterIntoPumpPrefix">الكارب المُدخل في مضخة</span>
+            <span id="meal-res-scope-badge" data-i18n="mealResultForPump">نتيجة الوجبة لمضخة</span>
             <span class="res-pump-name">Medtronic 780G</span>
           </div>
-          <div class="flex items-baseline justify-center gap-2 pt-1">
-            <span id="ratio-res-rounded" class="text-5xl font-bold text-[var(--primary)] num">56</span>
-            <span class="text-lg font-bold text-[var(--foreground)]" data-i18n="gramsCarb">جرام كارب</span>
+        </div>
+
+        <!-- 2 Prominent Clinical Output Boxes -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Primary: Required Insulin Dose -->
+          <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)] text-center space-y-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="requiredInsulinTitle">جرعة الأنسولين</div>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="meal-res-units" class="text-3xl sm:text-4xl font-bold text-[var(--primary)] num">4.20</span>
+            </div>
+            <div class="text-xs font-bold text-[var(--foreground)]" data-i18n="insulinUnitsFull">وحدة أنسولين</div>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold">
-              <span data-i18n="expectedDose">الجرعة المتوقعة:</span> <span id="ratio-res-units" class="text-[var(--primary)] font-bold num">5.60</span> <span data-i18n="unitLabel">وحدة</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
-              <span data-i18n="exactValue">الدقيق:</span> <span id="ratio-res-exact" class="font-semibold text-[var(--foreground)] num">56.3</span> <span data-i18n="gramShort">جم</span>
-              <span id="ratio-res-delta"></span>
-            </span>
+
+          <!-- Secondary: Real Carbs for Bolus Wizard / AID Pump -->
+          <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-1">
+            <div class="text-xs font-bold text-[var(--muted-foreground)]" data-i18n="enterCarbsInPumpTitle">الكارب المُدخل في المضخة</div>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="meal-res-carbs" class="text-3xl sm:text-4xl font-bold text-[var(--foreground)] num">42</span>
+            </div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)]">
+              <span data-i18n="gramsCarb">جرام كارب</span>
+              (<span id="meal-res-carbs-exact" class="num">42.0</span>)
+            </div>
           </div>
         </div>
 
-        <div id="ratio-warning" class="hidden p-3 rounded-2xl tint-warning text-xs font-semibold text-center"></div>
+        <!-- Optional Correction Breakdown Line -->
+        <div id="meal-corr-breakdown" class="hidden px-3.5 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-center font-semibold"></div>
 
+        <!-- Warnings (Low BG / High Dose / High Carbs) -->
+        <div id="meal-warning" class="hidden p-3 rounded-2xl tint-warning text-xs font-semibold text-center"></div>
+
+        <!-- Transparent Formula & Clinical Pump Guidance -->
         <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[var(--muted-foreground)] font-medium" data-i18n="calcMethod">طريقة الحساب:</span>
-            <span id="ratio-formula" class="font-bold text-[var(--foreground)]"></span>
+          <div class="space-y-1">
+            <div class="text-[var(--muted-foreground)] font-semibold" data-i18n="calcMethod">طريقة الحساب:</div>
+            <div id="meal-formula-carbs" class="font-bold text-[var(--foreground)]"></div>
+            <div id="meal-formula-units" class="font-bold text-[var(--primary)]"></div>
           </div>
-          <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)]" id="ratio-insulin-tip"></div>
-          <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)]" id="ratio-pump-tip"></div>
+          <div class="pt-2 border-t border-[var(--border)] text-[var(--foreground)] leading-relaxed" id="meal-aid-guide"></div>
+          <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed" id="meal-insulin-tip"></div>
+          <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed" id="meal-pump-tip"></div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="copyLastResult()" class="py-3 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90" data-i18n="copyCarbsBtn">نسخ الكارب</button>
-          <button type="button" onclick="saveLastToLog()" class="py-3 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyDoseBtn">نسخ الجرعة</button>
+          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="saveLastToLog()" class="py-3 px-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs sm:text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 1C: UNITS TO CARBS CALCULATOR ==================== -->
-    <section id="view-calc-units" class="hidden fade-in space-y-4">
+    <!-- ==================== VIEW 1C: QUICK CARBS -> INSULIN CALCULATOR ==================== -->
+    <section id="view-calc-quick" class="hidden fade-in space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-5 space-y-4 soft-shadow">
         <div class="space-y-1.5">
-          <label for="input-target-units" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblTargetUnits">1. وحدات الأنسولين المطلوبة</label>
+          <div class="flex items-center justify-between gap-2">
+            <label for="quick-carbs" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblQuickCarbs">1. إجمالي الكارب في الوجبة (جرام)</label>
+            <button type="button" onclick="navigate('calc-meal')" class="text-xs font-bold text-[var(--link)] hover:underline" data-i18n="calcByFoodWeightLink">احسب بالنوع والوزن</button>
+          </div>
           <div class="flex items-center gap-2">
-            <input id="input-target-units" type="number" inputmode="decimal" min="0" step="0.1" value="3.5" oninput="calculateUnits()"
+            <input id="quick-carbs" type="number" inputmode="decimal" min="0" step="1" value="45" oninput="calculateQuick()"
               class="w-full px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
-            <button type="button" onclick="nudge('input-target-units', -0.5, calculateUnits)" class="px-3 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">-0.5</button>
-            <button type="button" onclick="nudge('input-target-units', 0.5, calculateUnits)" class="px-3 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">+0.5</button>
+            <button type="button" onclick="nudge('quick-carbs', -5, calculateQuick)" class="px-3.5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">-5</button>
+            <button type="button" onclick="nudge('quick-carbs', 5, calculateQuick)" class="px-3.5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold num shrink-0">+5</button>
           </div>
         </div>
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
-            <label for="input-units-icr" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblPumpIcr">2. معامل الكارب في المضخة</label>
+            <label for="quick-icr" class="text-sm font-bold text-[var(--foreground)]" data-i18n="lblPumpIcr">2. معامل الكارب في المضخة</label>
             <button type="button" onclick="syncPumpIcrFromSchedule()" class="text-xs font-semibold text-[var(--link)] hover:underline" data-i18n="autoByTime">تلقائي</button>
           </div>
           <div class="relative flex items-center">
             <span class="absolute inset-start-3 text-xs font-semibold text-[var(--muted-foreground)] pointer-events-none num">1 :</span>
-            <input id="input-units-icr" type="number" inputmode="decimal" min="0.5" step="0.5" value="10" oninput="calculateUnits()"
+            <input id="quick-icr" type="number" inputmode="decimal" min="0.5" step="0.5" value="10" oninput="calculateQuick()"
               class="w-full px-ratio-input py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl font-bold num focus:outline-none focus:border-[var(--primary)]" />
             <span class="absolute inset-end-3 text-xs text-[var(--muted-foreground)] pointer-events-none" data-i18n="gramShort">جم</span>
           </div>
@@ -494,25 +586,26 @@
       <div class="hero-surface border rounded-3xl p-5 space-y-4 soft-shadow">
         <div class="text-center space-y-1.5">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full tint-primary text-xs font-bold">
-            <span data-i18n="enterIntoPumpPrefix">الكارب المُدخل في مضخة</span>
+            <span data-i18n="requiredDoseForPump">جرعة الأنسولين لمضخة</span>
             <span class="res-pump-name">Medtronic 780G</span>
           </div>
           <div class="flex items-baseline justify-center gap-2 pt-1">
-            <span id="units-res-rounded" class="text-5xl font-bold text-[var(--primary)] num">35</span>
-            <span class="text-lg font-bold text-[var(--foreground)]" data-i18n="gramsCarb">جرام كارب</span>
+            <span id="quick-res-units" class="text-5xl font-bold text-[var(--primary)] num">4.50</span>
+            <span class="text-lg font-bold text-[var(--foreground)]" data-i18n="unitLabel">وحدة</span>
           </div>
           <div class="text-xs text-[var(--muted-foreground)]">
-            <span data-i18n="expectedDose">الجرعة المتوقعة:</span> <strong class="text-[var(--foreground)] num" id="units-res-delivered">3.50</strong> <span data-i18n="unitLabel">وحدة</span>
+            <span data-i18n="enterCarbsInPumpTitle">الكارب المُدخل في المضخة</span>: <strong class="text-[var(--foreground)] num" id="quick-res-carbs">45</strong> <span data-i18n="gramShort">جم</span>
           </div>
         </div>
-        <div id="units-warning" class="hidden p-3 rounded-2xl tint-warning text-xs font-semibold text-center"></div>
+        <div id="quick-warning" class="hidden p-3 rounded-2xl tint-warning text-xs font-semibold text-center"></div>
         <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs flex flex-wrap justify-between gap-2">
           <span class="text-[var(--muted-foreground)]" data-i18n="calcMethod">طريقة الحساب:</span>
-          <span id="units-formula" class="font-bold"></span>
+          <span id="quick-formula" class="font-bold"></span>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="copyLastResult()" class="py-3 px-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold" data-i18n="copyCarbsBtn">نسخ الكارب</button>
-          <button type="button" onclick="saveLastToLog()" class="py-3 px-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="copyLastDose()" class="py-3 px-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyDoseBtn">نسخ الجرعة</button>
+          <button type="button" onclick="copyLastResult()" class="py-3 px-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-bold" data-i18n="copyCarbsBtn">نسخ الكارب</button>
+          <button type="button" onclick="saveLastToLog()" class="py-3 px-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-bold" data-i18n="saveLogBtn">حفظ في السجل</button>
         </div>
       </div>
     </section>
@@ -1088,10 +1181,10 @@
         mainSectionsTitle: 'الأقسام الرئيسية',
         doctorReportBtn: 'تقرير للطبيب',
         quickCalcLabel: 'حساب سريع',
-        quickCalcCta: 'احسب كارب وجبتك',
+        quickCalcCta: 'احسب جرعة وجبتك',
         nextChangeShort: 'أقرب تغيير',
         secCalcTitle: 'حاسبة المضخة',
-        secCalcDesc: 'تعديل الكارب، تحويل الوحدات، والتصحيح',
+        secCalcDesc: 'الوجبة بالوزن، جرعة الأنسولين، والتصحيح',
         secFoodTitle: 'الأطعمة والوجبات',
         secFoodDesc: 'الشيبس، الشوكولاتة، العصائر، والبطاقة',
         secChangesTitle: 'مواعيد التغيير',
@@ -1100,10 +1193,10 @@
         secProfileDesc: 'بياناتي، المضخة، المعاملات، وتقرير الطبيب',
         calcHubIntro: 'اختر نوع الحساب المطلوب — كل حاسبة في شاشة بسيطة ومستقلة',
         foodHubIntro: 'اختر الطريقة الأسهل لحساب كارب وجبتك',
-        modeRatio: 'تعديل الكارب حسب المعامل',
-        modeRatioSub: 'عند اختلاف المعامل المطلوب (رياضة / مرض / مقاومة) عن معامل المضخة',
-        modeUnits: 'تحويل الوحدات إلى كارب',
-        modeUnitsSub: 'عندما تعرف عدد وحدات الأنسولين وتريد الكارب المكافئ للمضخة',
+        modeMeal: 'حاسبة الوجبة والجرعة (بالنوع والوزن)',
+        modeMealSub: 'اختر نوع الطعام وأدخل وزنه بالجرام لتحصل على الكارب وجرعة الأنسولين للمضخة',
+        modeQuick: 'حاسبة سريعة (الكارب ← الأنسولين)',
+        modeQuickSub: 'إذا كنت تعرف إجمالي جرامات الكارب جاهزاً وتريد معرفة جرعة الأنسولين فوراً',
         modeCorr: 'حاسبة تصحيح السكر',
         modeCorrSub: 'حساب جرعة التصحيح بعد خصم الأنسولين النشط (IOB) باستخدام بيانات ملفك',
         subCatalog: 'دليل الأطعمة والوجبات',
@@ -1122,26 +1215,36 @@
         pediatricNote: 'ملف طفل أو يافع: يُرجى مراجعة الجرعات بإشراف ولي الأمر والالتزام بتوجيهات طبيب الغدد الصماء.',
         yearsShort: 'سنة',
         editBtn: 'تعديل',
-        lblActualCarbs: '1. الكارب الفعلي في الوجبة (جرام)',
-        pickFromFoods: 'اختر من دليل الأطعمة',
+        usePortionBtn: 'احسب الحصة كاملة',
+        mealItemsActiveTitle: 'أصناف الوجبة الحالية',
+        lblStep1Food: '1. نوع الطعام',
+        browseFoodsGuide: 'تصفّح دليل الأطعمة',
+        mealSrcList: 'من قائمة الأطعمة',
+        mealSrcManual: 'إدخال يدوي (لكل 100 جم)',
+        mealManualNameLbl: 'اسم الطعام (اختياري)',
+        lblStep2Weight: '2. وزن الطعام (جرام / مل)',
+        stdServingBtn: 'حصة 1×',
+        addThisToMealBtn: '+ أضف الصنف لوجبتك',
+        lblStep3Icr: '3. معامل الكارب (جرام لكل وحدة أنسولين)',
+        includeBgCorrectionLbl: 'إضافة قراءة السكر الحالية للتصحيح (اختياري)',
+        mealResultForPump: 'نتيجة الوجبة لمضخة',
+        requiredInsulinTitle: 'جرعة الأنسولين',
+        insulinUnitsFull: 'وحدة أنسولين',
+        enterCarbsInPumpTitle: 'الكارب المُدخل في المضخة',
+        copyDoseBtn: 'نسخ الجرعة',
+        lblQuickCarbs: '1. إجمالي الكارب في الوجبة (جرام)',
+        calcByFoodWeightLink: 'احسب بالنوع والوزن',
+        requiredDoseForPump: 'جرعة الأنسولين لمضخة',
         fpuIncludedPrefix: 'مضاف كارب الدهون والبروتين',
         removeBtn: 'إزالة',
         lblPumpIcr: '2. معامل الكارب في المضخة',
         autoByTime: 'تلقائي',
-        lblDesiredIcr: '3. المعامل المطلوب الآن',
-        presetStronger: 'أقوى (مقاومة/مرض)',
-        presetSame: 'مطابق للمضخة',
-        presetLighter: 'أخف (نشاط/رياضة)',
-        lblTargetUnits: '1. وحدات الأنسولين المطلوبة',
         currentBgLabel: 'السكر الحالي',
         iobNowLabel: 'الأنسولين النشط (IOB)',
-        enterIntoPumpPrefix: 'الكارب المُدخل في مضخة',
         gramsCarb: 'جرام كارب',
         gramsCarbShort: 'جم كارب',
         gramShort: 'جم',
         unitLabel: 'وحدة',
-        expectedDose: 'الجرعة المتوقعة:',
-        exactValue: 'الدقيق:',
         calcMethod: 'طريقة الحساب:',
         copyCarbsBtn: 'نسخ الكارب',
         saveLogBtn: 'حفظ في السجل',
@@ -1225,6 +1328,8 @@
         phDoctor: 'د. أحمد / العيادة...',
         phEmergency: 'رقم التواصل',
         phFoodSearch: 'ابحث... (ليز، شيبس عمان، كيت كات، سنيكرز، سنتوب، كبسة، تمر...)',
+        phMealFoodFilter: 'ابحث عن طعام... (أرز، كبسة، شيبس عمان، سنيكرز، سنتوب...)',
+        phMealManualName: 'مثلاً: بسكويت / معكرونة',
         phCfName: 'اسم صنف الطعام (مثلاً: رقائق ذرة)',
         phCfServing: 'وزن العبوة (جم/مل)',
         phCfCarbs: 'الكارب في العبوة (جم)',
@@ -1236,14 +1341,14 @@
         stepPrecision: (s) => `دقة ${s} وحدة`,
         stepOption: (s) => `دقة ${s} وحدة`,
         guidancePrefix: (p) => `إرشاد ${p}:`,
-        matchRatio: 'مطابق',
-        strongerPct: (p) => `أقوى +${p}%`,
-        lighterPct: (p) => `أخف ${p}%`,
-        errZeroRatio: 'يُرجى إدخال قيمة أكبر من صفر للمعامل.',
-        errZeroPumpIcr: 'يُرجى إدخال معامل مضخة أكبر من صفر.',
+        errZeroPumpIcr: 'يُرجى إدخال معامل كارب أكبر من صفر.',
         warnStrongRatio: 'المعامل أقل من 1:3 — يُرجى التأكد من الرقم قبل الإدخال.',
-        warnHighCarbs: 'كمية الكارب مرتفعة (أكثر من 150 جم) — يُرجى مراجعة الأرقام.',
-        warnHighUnits: 'عدد الوحدات مرتفع (أكثر من 18 وحدة) — يُرجى التأكد قبل الإدخال.',
+        warnHighCarbs: 'كمية الكارب مرتفعة (أكثر من 150 جم) — يُرجى مراجعة الوزن والنوع.',
+        warnHighUnits: 'الجرعة مرتفعة (أكثر من 18 وحدة) — يُرجى مراجعة الأرقام قبل تأكيد الضخ.',
+        warnLowBgMeal: 'تنبيه هبوط السكر: عالج الهبوط أولاً (15 جم كارب سريع) وأعد الفحص بعد 15 دقيقة قبل أخذ جرعة الأنسولين.',
+        mealPlateSwitchMsg: (n) => `لديك ${n} صنف محفوظ في حصة الطعام`,
+        mealFoodMetaText: (c100, serv) => `الكارب: ${c100} جم / 100 جم • الحصة القياسية: ${serv} جم`,
+        aidGuideText: (p, c, u) => `في مضخة ${p}: أدخل الكارب الحقيقي (${c} جم) في حاسبة الجرعة (Bolus Wizard) لتضخ المضخة جرعة الوجبة (${u} وحدة) مع مراعاة قراءة السنسر والأنسولين النشط تلقائياً.`,
         enterInPumpCard: 'يُدخل في المضخة:',
         calcNowBtn: 'احسب الآن',
         fatBadge: (f) => `دهون ${f} جم`,
@@ -1296,10 +1401,10 @@
         mainSectionsTitle: 'Main Sections',
         doctorReportBtn: 'Doctor Report',
         quickCalcLabel: 'Quick Action',
-        quickCalcCta: 'Calculate Meal Carbs',
+        quickCalcCta: 'Calculate Meal Dose',
         nextChangeShort: 'Next Change',
         secCalcTitle: 'Pump Calculator',
-        secCalcDesc: 'Carb ratios, units-to-carbs & correction',
+        secCalcDesc: 'Food & weight, insulin dose & correction',
         secFoodTitle: 'Foods & Meals',
         secFoodDesc: 'Chips, chocolates, juices & food labels',
         secChangesTitle: 'Change Reminders',
@@ -1308,10 +1413,10 @@
         secProfileDesc: 'Medical info, pump, ratios & PDF report',
         calcHubIntro: 'Choose the calculator you need — each on its own clean screen',
         foodHubIntro: 'Pick the easiest way to count your meal carbs',
-        modeRatio: 'Adjust Carbs by Ratio',
-        modeRatioSub: 'When your needed ratio (exercise/illness) differs from your pump ratio',
-        modeUnits: 'Insulin Units to Carbs',
-        modeUnitsSub: 'Convert a known insulin unit dose into pump carb grams',
+        modeMeal: 'Meal & Dose Calculator (Food & Weight)',
+        modeMealSub: 'Pick a food & enter weight in grams to get carbs & pump insulin dose',
+        modeQuick: 'Quick Calculator (Carbs → Insulin)',
+        modeQuickSub: 'Already know total meal carbs? Get the insulin dose right away',
         modeCorr: 'BG Correction Check',
         modeCorrSub: 'Estimate correction dose minus IOB using your Profile settings',
         subCatalog: 'Foods & Snacks Guide',
@@ -1330,26 +1435,36 @@
         pediatricNote: 'Pediatric profile: Please review all doses with a parent/guardian and follow your endocrinologist’s guidance.',
         yearsShort: 'yrs',
         editBtn: 'Edit',
-        lblActualCarbs: '1. Actual Meal Carbs (g)',
-        pickFromFoods: 'Pick from Foods Guide',
+        usePortionBtn: 'Calc Full Portion',
+        mealItemsActiveTitle: 'Current Meal Items',
+        lblStep1Food: '1. Food Type',
+        browseFoodsGuide: 'Browse Foods Guide',
+        mealSrcList: 'From Foods List',
+        mealSrcManual: 'Manual (per 100g)',
+        mealManualNameLbl: 'Food Name (optional)',
+        lblStep2Weight: '2. Food Weight (g / ml)',
+        stdServingBtn: '1× Serving',
+        addThisToMealBtn: '+ Add Item to Meal',
+        lblStep3Icr: '3. Carb Ratio (g per 1 unit insulin)',
+        includeBgCorrectionLbl: 'Add current blood glucose for correction (optional)',
+        mealResultForPump: 'Meal Result for',
+        requiredInsulinTitle: 'Insulin Dose',
+        insulinUnitsFull: 'Units Insulin',
+        enterCarbsInPumpTitle: 'Carbs to Enter in Pump',
+        copyDoseBtn: 'Copy Dose',
+        lblQuickCarbs: '1. Total Meal Carbs (g)',
+        calcByFoodWeightLink: 'Calc by Food & Weight',
+        requiredDoseForPump: 'Insulin Dose for',
         fpuIncludedPrefix: 'Including Fat/Protein Carbs',
         removeBtn: 'Remove',
         lblPumpIcr: '2. Pump Carb Ratio (ICR)',
         autoByTime: 'Auto',
-        lblDesiredIcr: '3. Desired Ratio Now',
-        presetStronger: 'Stronger (Illness)',
-        presetSame: 'Same as Pump',
-        presetLighter: 'Lighter (Exercise)',
-        lblTargetUnits: '1. Desired Insulin Units',
         currentBgLabel: 'Current BG',
         iobNowLabel: 'Active Insulin (IOB)',
-        enterIntoPumpPrefix: 'Enter into',
         gramsCarb: 'g Carbs',
         gramsCarbShort: 'g Carbs',
         gramShort: 'g',
         unitLabel: 'U',
-        expectedDose: 'Expected Dose:',
-        exactValue: 'Exact:',
         calcMethod: 'Calculation:',
         copyCarbsBtn: 'Copy Carbs',
         saveLogBtn: 'Save to Log',
@@ -1433,6 +1548,8 @@
         phDoctor: 'Dr. Ahmed / Clinic...',
         phEmergency: 'Emergency phone',
         phFoodSearch: 'Search... (Lay’s, Chips Oman, KitKat, Snickers, Suntop, Kabsa, Dates...)',
+        phMealFoodFilter: 'Search food... (Rice, Kabsa, Chips Oman, Snickers, Suntop...)',
+        phMealManualName: 'e.g. Biscuits / Pasta',
         phCfName: 'Food item name (e.g. Corn Chips)',
         phCfServing: 'Pack weight (g/ml)',
         phCfCarbs: 'Carbs per pack (g)',
@@ -1444,14 +1561,14 @@
         stepPrecision: (s) => `Step ${s} U`,
         stepOption: (s) => `Step ${s} U`,
         guidancePrefix: (p) => `${p} tip:`,
-        matchRatio: 'Same',
-        strongerPct: (p) => `Stronger +${p}%`,
-        lighterPct: (p) => `Lighter ${p}%`,
-        errZeroRatio: 'Please enter ratio values greater than zero.',
-        errZeroPumpIcr: 'Please enter a pump ratio greater than zero.',
+        errZeroPumpIcr: 'Please enter a carb ratio greater than zero.',
         warnStrongRatio: 'Ratio is stronger than 1:3 — please double-check before entering.',
-        warnHighCarbs: 'Carbs exceed 150g — please verify your numbers before entering.',
-        warnHighUnits: 'Dose exceeds 18 units — please double-check before entering.',
+        warnHighCarbs: 'Carbs exceed 150g — please verify food weight and type.',
+        warnHighUnits: 'Dose exceeds 18 units — please double-check before confirming.',
+        warnLowBgMeal: 'Low BG warning: Treat hypoglycemia first (15g fast carbs) and re-check after 15 minutes before taking meal insulin.',
+        mealPlateSwitchMsg: (n) => `You have ${n} item(s) in your Meal Portion`,
+        mealFoodMetaText: (c100, serv) => `Carbs: ${c100}g / 100g • Standard serving: ${serv}g`,
+        aidGuideText: (p, c, u) => `On ${p}: Enter the real carbs (${c}g) into Bolus Wizard / AID — the pump automatically delivers your meal dose (${u} U) adjusted for CGM glucose and active insulin (IOB).`,
         enterInPumpCard: 'Enter in Pump:',
         calcNowBtn: 'Calculate',
         fatBadge: (f) => `Fat ${f}g`,
@@ -1780,6 +1897,9 @@
       labelBasis: '100g',
       fpuPct: 50,
       selectedCatId: 'all',
+      mealInputMode: 'list',
+      selectedMealFoodId: 'g1',
+      calcMealUsePlate: false,
       mealPlate: [],
       carriedFpu: 0,
       lastCalc: null,
@@ -1798,8 +1918,8 @@
     const VIEW_META = {
       'home':             { parent: null,          nav: 'home',    titleKey: 'appTitle' },
       'calc-hub':         { parent: 'home',        nav: 'calc',    titleKey: 'secCalcTitle' },
-      'calc-ratio':       { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeRatio' },
-      'calc-units':       { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeUnits' },
+      'calc-meal':        { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeMeal' },
+      'calc-quick':       { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeQuick' },
       'calc-correction':  { parent: 'calc-hub',    nav: 'calc',    titleKey: 'modeCorr' },
       'food-hub':         { parent: 'home',        nav: 'food',    titleKey: 'secFoodTitle' },
       'food-catalog':     { parent: 'food-hub',    nav: 'food',    titleKey: 'subCatalog' },
@@ -1842,8 +1962,8 @@
 
       // Refresh view-specific content
       if (viewId === 'home') renderHomeSummary();
-      else if (viewId === 'calc-ratio') calculateRatio();
-      else if (viewId === 'calc-units') calculateUnits();
+      else if (viewId === 'calc-meal') { populateMealFoodSelect(); renderCalcMealPlate(); calculateMeal(); }
+      else if (viewId === 'calc-quick') calculateQuick();
       else if (viewId === 'calc-correction') calculateCorrection();
       else if (viewId === 'food-hub') renderMealPlate();
       else if (viewId === 'food-catalog') { document.getElementById('catalog-icr-hint').textContent = `1:${formatNum(getCurrentPumpIcr(), 1)}`; renderFoodCategories(); renderFoodCatalog(); renderMealPlate(); }
@@ -1919,6 +2039,8 @@
       document.getElementById('prof-doctor').placeholder = tr('phDoctor');
       document.getElementById('prof-emergency').placeholder = tr('phEmergency');
       document.getElementById('food-search').placeholder = tr('phFoodSearch');
+      document.getElementById('meal-food-filter').placeholder = tr('phMealFoodFilter');
+      document.getElementById('meal-manual-name').placeholder = tr('phMealManualName');
       document.getElementById('cf-name').placeholder = tr('phCfName');
       document.getElementById('cf-serving').placeholder = tr('phCfServing');
       document.getElementById('cf-pack-carbs').placeholder = tr('phCfCarbs');
@@ -1927,6 +2049,7 @@
 
       Array.from(document.getElementById('cp-step').options).forEach(opt => { opt.textContent = tr('stepOption', opt.value); });
 
+      populateMealFoodSelect();
       setLabelBasis(state.labelBasis);
       renderHomeSummary();
       updateGlobalReminderBanner();
@@ -1945,7 +2068,7 @@
       for (const s of state.schedule) { const a = timeToMin(s.start), b = timeToMin(s.end); if (a <= b ? (m >= a && m < b) : (m >= a || m < b)) return s; }
       return state.schedule[0];
     }
-    function getCurrentPumpIcr() { return parseFloat(document.getElementById('input-pump-icr')?.value) || getActiveSlot().icr || 10; }
+    function getCurrentPumpIcr() { return parseFloat(document.getElementById('meal-calc-icr')?.value) || getActiveSlot().icr || 10; }
     function formatDateTime(d) { return `${d.toLocaleDateString(getLocaleCode(), { weekday: 'short', month: 'short', day: 'numeric' })} • ${d.toLocaleTimeString(getLocaleCode(), { hour: '2-digit', minute: '2-digit' })}`; }
     function formatRemaining(ms) {
       const mins = Math.floor(Math.abs(ms) / 60000), days = Math.floor(mins / 1440), hrs = Math.floor((mins % 1440) / 60), rem = mins % 60;
@@ -2010,78 +2133,363 @@
     // ==================== CALCULATORS ====================
     function syncPumpIcrFromSchedule(notify = true) {
       const slot = getActiveSlot();
-      document.getElementById('input-pump-icr').value = slot.icr;
-      document.getElementById('input-units-icr').value = slot.icr;
-      calculateRatio(); calculateUnits();
+      document.getElementById('meal-calc-icr').value = slot.icr;
+      document.getElementById('quick-icr').value = slot.icr;
+      calculateMeal();
+      calculateQuick();
       if (notify) showToast(`${getSlotDisplayName(slot)}: 1:${slot.icr}`);
     }
     function nudge(id, delta, cb) { const el = document.getElementById(id); el.value = Math.max(0, Math.round(((parseFloat(el.value)||0)+delta)*10)/10); cb(); }
-    function applyPreset(mult) { const p = parseFloat(document.getElementById('input-pump-icr').value)||10; document.getElementById('input-desired-icr').value = Math.max(1, Math.round(p*mult*2)/2); calculateRatio(); }
-    function clearCarriedFpu() { state.carriedFpu = 0; document.getElementById('fpu-carry-box').classList.add('hidden'); document.getElementById('chk-include-fpu').checked = false; calculateRatio(); }
+    function clearCarriedFpu() { state.carriedFpu = 0; document.getElementById('fpu-carry-box').classList.add('hidden'); document.getElementById('chk-include-fpu').checked = false; calculateMeal(); }
 
-    function calculateRatio() {
-      const pump = getPump(), ins = getInsulin();
-      document.querySelectorAll('.res-pump-name').forEach(el => el.textContent = pump.shortName);
-      document.getElementById('ratio-insulin-tip').textContent = loc(ins.tip);
-      document.getElementById('ratio-pump-tip').textContent = `${tr('guidancePrefix', pump.shortName)} ${loc(pump.tip)}`;
-
-      const base = Math.max(0, parseFloat(document.getElementById('input-actual-carbs').value) || 0);
-      const incFpu = document.getElementById('chk-include-fpu').checked && state.carriedFpu > 0;
-      const actual = base + (incFpu ? state.carriedFpu : 0);
-      const pumpIcr = parseFloat(document.getElementById('input-pump-icr').value) || 0;
-      const desired = parseFloat(document.getElementById('input-desired-icr').value) || 0;
-
-      const diffEl = document.getElementById('ratio-diff-label');
-      if (pumpIcr > 0 && desired > 0) {
-        const pct = Math.round(((pumpIcr / desired) - 1) * 100);
-        diffEl.textContent = pct === 0 ? tr('matchRatio') : (pct > 0 ? tr('strongerPct', pct) : tr('lighterPct', pct));
-      } else diffEl.textContent = '';
-
-      let exact = 0, warn = '', formula = '—', delta = '', sAr = '', sEn = '';
-      if (pumpIcr <= 0 || desired <= 0) warn = tr('errZeroRatio');
-      else {
-        exact = (actual / desired) * pumpIcr;
-        const d = exact - actual;
-        if (Math.abs(d) >= 0.5) delta = ` (${d > 0 ? '+' : ''}${formatNum(d, 1)} ${tr('gramShort')})`;
-        formula = `<span class="num">${formatNum(actual, 1)} ÷ ${formatNum(desired, 1)} × ${formatNum(pumpIcr, 1)} = ${exact.toFixed(1)}</span> ${tr('gramShort')}`;
-        if (desired < 3 || pumpIcr < 3) warn = tr('warnStrongRatio');
-        else if (exact > 150) warn = tr('warnHighCarbs');
-        sAr = `كارب فعلي ${formatNum(actual, 1)} جم (1:${formatNum(desired, 1)} ← مضخة 1:${formatNum(pumpIcr, 1)})`;
-        sEn = `Actual ${formatNum(actual, 1)}g (1:${formatNum(desired, 1)} → Pump 1:${formatNum(pumpIcr, 1)})`;
-      }
-
-      const rounded = Math.round(exact);
-      const deliv = pumpIcr > 0 ? roundUnitsForPump(rounded / pumpIcr, pump) : (0).toFixed(pump.stepDecimals);
-      document.getElementById('ratio-res-rounded').textContent = String(rounded);
-      document.getElementById('ratio-res-exact').textContent = exact.toFixed(1);
-      document.getElementById('ratio-res-units').textContent = deliv;
-      document.getElementById('ratio-res-delta').textContent = delta;
-      document.getElementById('ratio-formula').innerHTML = formula;
-      const wEl = document.getElementById('ratio-warning'); wEl.textContent = warn; wEl.classList.toggle('hidden', !warn);
-
-      state.lastCalc = { pumpCarbsRounded: rounded, pumpCarbsExact: Number(exact.toFixed(1)), deliveredInsulin: Number(deliv), pumpIcr, pumpName: pump.shortName, patientName: state.profile.name || '', patientAge: state.profile.age || '', summaryAr: sAr, summaryEn: sEn };
+    function setMealInputMode(mode) {
+      state.mealInputMode = mode === 'manual' ? 'manual' : 'list';
+      const isList = state.mealInputMode === 'list';
+      document.getElementById('btn-meal-src-list').className = isList
+        ? 'py-2 px-3 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold transition-colors'
+        : 'py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold transition-colors';
+      document.getElementById('btn-meal-src-manual').className = !isList
+        ? 'py-2 px-3 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold transition-colors'
+        : 'py-2 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold transition-colors';
+      document.getElementById('meal-src-list-wrap').classList.toggle('hidden', !isList);
+      document.getElementById('meal-src-manual-wrap').classList.toggle('hidden', isList);
+      calculateMeal();
     }
 
-    function calculateUnits() {
-      const pump = getPump();
-      document.querySelectorAll('.res-pump-name').forEach(el => el.textContent = pump.shortName);
-      const units = Math.max(0, parseFloat(document.getElementById('input-target-units').value) || 0);
-      const pumpIcr = parseFloat(document.getElementById('input-units-icr').value) || 0;
-      let exact = 0, warn = '', formula = '—';
-      if (pumpIcr <= 0) warn = tr('errZeroPumpIcr');
-      else {
-        exact = units * pumpIcr;
-        formula = `<span class="num">${formatNum(units, 2)} ${tr('unitLabel')} × ${formatNum(pumpIcr, 1)} = ${exact.toFixed(1)}</span> ${tr('gramShort')}`;
-        if (units > 18) warn = tr('warnHighUnits');
-      }
-      const rounded = Math.round(exact);
-      const deliv = pumpIcr > 0 ? roundUnitsForPump(rounded / pumpIcr, pump) : (0).toFixed(pump.stepDecimals);
-      document.getElementById('units-res-rounded').textContent = String(rounded);
-      document.getElementById('units-res-delivered').textContent = deliv;
-      document.getElementById('units-formula').innerHTML = formula;
-      const wEl = document.getElementById('units-warning'); wEl.textContent = warn; wEl.classList.toggle('hidden', !warn);
+    function populateMealFoodSelect() {
+      const sel = document.getElementById('meal-food-select');
+      if (!sel) return;
+      const q = (document.getElementById('meal-food-filter')?.value || '').trim().toLowerCase();
+      const foods = allFoods().filter(f => {
+        if (!q) return true;
+        return `${loc(f.name)} ${f.name.ar||''} ${f.name.en||''} ${loc(f.pack)} ${f.alias||''}`.toLowerCase().includes(q);
+      });
 
-      state.lastCalc = { pumpCarbsRounded: rounded, pumpCarbsExact: Number(exact.toFixed(1)), deliveredInsulin: Number(deliv), pumpIcr, pumpName: pump.shortName, patientName: state.profile.name || '', patientAge: state.profile.age || '', summaryAr: `تحويل ${formatNum(units, 2)} وحدة (مضخة 1:${formatNum(pumpIcr, 1)})`, summaryEn: `Units ${formatNum(units, 2)}U (Pump 1:${formatNum(pumpIcr, 1)})` };
+      if (!foods.length) {
+        sel.innerHTML = `<option value="">${escapeHtml(tr('noFoodResults'))}</option>`;
+        calculateMeal();
+        return;
+      }
+
+      const catOrder = ['meals', 'chips', 'chocolate', 'juices', 'bread', 'custom'];
+      let html = '';
+      catOrder.forEach(catId => {
+        const items = foods.filter(f => f.catId === catId);
+        if (!items.length) return;
+        const meta = CATEGORIES_META.find(c => c.id === catId);
+        const label = meta ? `${meta.icon} ${meta[state.lang]}` : catId;
+        html += `<optgroup label="${escapeHtml(label)}">` + items.map(f =>
+          `<option value="${f.id}">${escapeHtml(loc(f.name))} (${formatNum(f.carbs, 1)}${tr('gramShort')}/100${tr('gramShort')})</option>`
+        ).join('') + `</optgroup>`;
+      });
+      sel.innerHTML = html;
+
+      if (foods.some(f => f.id === state.selectedMealFoodId)) {
+        sel.value = state.selectedMealFoodId;
+      } else {
+        state.selectedMealFoodId = foods[0].id;
+        sel.value = foods[0].id;
+        document.getElementById('meal-food-weight').value = foods[0].serving || 100;
+      }
+      if (state.view === 'calc-meal') calculateMeal();
+    }
+
+    function getSelectedMealFood() {
+      const selId = document.getElementById('meal-food-select')?.value || state.selectedMealFoodId;
+      return allFoods().find(f => f.id === selId) || allFoods()[0];
+    }
+
+    function onMealFoodSelectChange() {
+      const f = getSelectedMealFood();
+      if (!f) return;
+      state.selectedMealFoodId = f.id;
+      document.getElementById('meal-food-weight').value = f.serving || 100;
+      calculateMeal();
+    }
+
+    function setMealWeightMultiplier(mult) {
+      let base = 100;
+      if (state.mealInputMode === 'list') {
+        const f = getSelectedMealFood();
+        if (f && f.serving > 0) base = f.serving;
+      }
+      document.getElementById('meal-food-weight').value = Math.max(0, Math.round(base * mult * 10) / 10);
+      calculateMeal();
+    }
+
+    function toggleMealBgBox() {
+      const on = document.getElementById('meal-include-bg').checked;
+      document.getElementById('meal-bg-fields').classList.toggle('hidden', !on);
+      calculateMeal();
+    }
+
+    function addCurrentFoodToMeal() {
+      const weight = Math.max(0, parseFloat(document.getElementById('meal-food-weight').value) || 0);
+      if (weight <= 0) return showToast(state.lang === 'en' ? 'Enter weight greater than 0' : 'أدخل وزناً أكبر من صفر');
+      if (state.mealInputMode === 'list') {
+        const f = getSelectedMealFood();
+        if (!f) return;
+        addItemToPlate({ name: f.name, carbs: f.carbs, fat: f.fat || 0, protein: f.protein || 0, serving: weight });
+        showToast(state.lang === 'en' ? `Added ${loc(f.name)} (${weight}g)` : `تمت إضافة ${loc(f.name)} (${weight} جم)`);
+      } else {
+        const carbs100 = Math.max(0, parseFloat(document.getElementById('meal-manual-carbs100').value) || 0);
+        const rawName = (document.getElementById('meal-manual-name').value || '').trim();
+        const nameObj = rawName
+          ? { ar: rawName, en: rawName }
+          : { ar: `طعام (${formatNum(carbs100, 1)} جم/100جم)`, en: `Food (${formatNum(carbs100, 1)}g/100g)` };
+        addItemToPlate({ name: nameObj, carbs: carbs100, fat: 0, protein: 0, serving: weight });
+        showToast(state.lang === 'en' ? `Added ${loc(nameObj)} (${weight}g)` : `تمت إضافة ${loc(nameObj)} (${weight} جم)`);
+      }
+      state.calcMealUsePlate = true;
+      renderCalcMealPlate();
+      calculateMeal();
+    }
+
+    function usePlateInMealCalc() {
+      state.calcMealUsePlate = true;
+      renderCalcMealPlate();
+      calculateMeal();
+    }
+
+    function updatePlateWeightFromCalc(uid, val) {
+      updatePlateWeight(uid, val);
+      const item = state.mealPlate.find(x => x.uid === uid);
+      const sub = document.getElementById(`csub-${uid}`);
+      if (item && sub) sub.textContent = formatNum((item.weight * item.carbs100) / 100, 1);
+      calculateMeal();
+    }
+
+    function removePlateItemFromCalc(uid) {
+      removePlateItem(uid);
+      if (state.mealPlate.length === 0) state.calcMealUsePlate = false;
+      renderCalcMealPlate();
+      calculateMeal();
+    }
+
+    function clearMealPlateFromCalc() {
+      clearMealPlate();
+      state.calcMealUsePlate = false;
+      renderCalcMealPlate();
+      calculateMeal();
+    }
+
+    function renderCalcMealPlate() {
+      const box = document.getElementById('calc-meal-plate-box');
+      const sw = document.getElementById('meal-plate-switch-bar');
+      if (!box || !sw) return;
+      const count = state.mealPlate.length;
+      if (count === 0) {
+        box.classList.add('hidden');
+        sw.classList.add('hidden');
+        return;
+      }
+      if (!state.calcMealUsePlate) {
+        box.classList.add('hidden');
+        sw.classList.remove('hidden');
+        document.getElementById('meal-plate-switch-text').textContent = tr('mealPlateSwitchMsg', count);
+        return;
+      }
+      sw.classList.add('hidden');
+      box.classList.remove('hidden');
+      document.getElementById('calc-meal-plate-count').textContent = String(count);
+      document.getElementById('calc-meal-plate-list').innerHTML = state.mealPlate.map(i => `
+        <div class="p-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold truncate">${escapeHtml(loc(i.name))}</div>
+            <div class="text-xs text-[var(--muted-foreground)]"><span id="csub-${i.uid}" class="font-bold text-[var(--primary)] num">${formatNum((i.weight*i.carbs100)/100,1)}</span> ${tr('gramsCarbShort')}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="number" inputmode="decimal" min="0" step="5" value="${i.weight}" oninput="updatePlateWeightFromCalc('${i.uid}', this.value)"
+              class="w-16 px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-center num" />
+            <span class="text-xs text-[var(--muted-foreground)]">${tr('gramShort')}</span>
+            <button type="button" onclick="removePlateItemFromCalc('${i.uid}')" class="p-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--error)]">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function calculateMeal() {
+      const pump = getPump(), ins = getInsulin(), p = state.profile, isEn = state.lang === 'en';
+      document.querySelectorAll('.res-pump-name').forEach(el => el.textContent = pump.shortName);
+      document.getElementById('meal-insulin-tip').textContent = loc(ins.tip);
+      document.getElementById('meal-pump-tip').textContent = `${tr('guidancePrefix', pump.shortName)} ${loc(pump.tip)}`;
+
+      // Sync BG unit labels
+      const unitLbl = getBgUnitLabel();
+      const target = parseFloat(p.targetBg) || (p.bgUnit === 'mmol' ? 6.1 : 110);
+      const isf = parseFloat(p.isf) || (p.bgUnit === 'mmol' ? 2.8 : 50);
+      document.getElementById('meal-bg-unit').textContent = unitLbl;
+      document.getElementById('meal-bg-badge').textContent = `${target} / ISF ${isf}`;
+      const bgInp = document.getElementById('meal-bg-now');
+      bgInp.placeholder = p.bgUnit === 'mmol' ? '8.5' : '150';
+      bgInp.step = p.bgUnit === 'mmol' ? '0.1' : '1';
+
+      // Current item picker calculation
+      const weight = Math.max(0, parseFloat(document.getElementById('meal-food-weight').value) || 0);
+      let itemCarbs100 = 0, itemNameAr = '', itemNameEn = '';
+      if (state.mealInputMode === 'list') {
+        const f = getSelectedMealFood();
+        if (f) {
+          itemCarbs100 = f.carbs || 0;
+          itemNameAr = f.name.ar || '';
+          itemNameEn = f.name.en || '';
+          const fatPack = Math.round((weight * (f.fat || 0)) / 100);
+          document.getElementById('meal-food-meta').innerHTML = `<span>${escapeHtml(tr('mealFoodMetaText', formatNum(f.carbs, 1), formatNum(f.serving, 1)))}</span>${fatPack >= 8 ? `<span class="text-[var(--warning)] font-bold">${escapeHtml(tr('fatBadge', fatPack))}</span>` : ''}`;
+        }
+      } else {
+        itemCarbs100 = Math.max(0, parseFloat(document.getElementById('meal-manual-carbs100').value) || 0);
+        const customName = (document.getElementById('meal-manual-name').value || '').trim();
+        itemNameAr = customName || 'طعام مخصص';
+        itemNameEn = customName || 'Custom Food';
+      }
+      const singleCarbs = (weight * itemCarbs100) / 100;
+      document.getElementById('meal-item-preview').textContent = `${formatNum(singleCarbs, 1)} ${tr('gramsCarbShort')}`;
+
+      // Active total carbs (either multi-item plate or current single item)
+      const usePlate = state.calcMealUsePlate && state.mealPlate.length > 0;
+      let baseCarbs = 0, carbsFormula = '', summaryAr = '', summaryEn = '';
+      if (usePlate) {
+        const totals = getMealTotals();
+        baseCarbs = totals.carbs;
+        const n = state.mealPlate.length;
+        carbsFormula = isEn
+          ? `Meal Portion (${n} items) = <span class="num">${baseCarbs.toFixed(1)}</span> g carbs`
+          : `إجمالي أصناف الوجبة (${n} أصناف) = <span class="num">${baseCarbs.toFixed(1)}</span> جم كارب`;
+        const namesAr = state.mealPlate.map(i => `${i.name.ar} (${formatNum(i.weight, 0)}جم)`).join(' + ');
+        const namesEn = state.mealPlate.map(i => `${i.name.en} (${formatNum(i.weight, 0)}g)`).join(' + ');
+        summaryAr = namesAr;
+        summaryEn = namesEn;
+      } else {
+        baseCarbs = singleCarbs;
+        carbsFormula = isEn
+          ? `Carbs: (<span class="num">${formatNum(weight, 1)}g × ${formatNum(itemCarbs100, 1)}</span>) ÷ 100 = <span class="num">${baseCarbs.toFixed(1)}g</span>`
+          : `الكارب: (<span class="num">${formatNum(weight, 1)} جم × ${formatNum(itemCarbs100, 1)}</span>) ÷ 100 = <span class="num">${baseCarbs.toFixed(1)}</span> جم`;
+        summaryAr = `${itemNameAr} (${formatNum(weight, 0)} جم)`;
+        summaryEn = `${itemNameEn} (${formatNum(weight, 0)}g)`;
+      }
+
+      const incFpu = document.getElementById('chk-include-fpu').checked && state.carriedFpu > 0;
+      const totalCarbs = baseCarbs + (incFpu ? state.carriedFpu : 0);
+      if (incFpu) {
+        carbsFormula += ` + <span class="num">${state.carriedFpu}</span> ${isEn ? 'g FPU' : 'جم (FPU)'} = <span class="num">${totalCarbs.toFixed(1)}</span> ${tr('gramShort')}`;
+        summaryAr += ` + FPU ${state.carriedFpu}جم`;
+        summaryEn += ` + FPU ${state.carriedFpu}g`;
+      }
+
+      const icr = parseFloat(document.getElementById('meal-calc-icr').value) || 0;
+      let mealUnitsRaw = 0, corrUnitsRaw = 0, iobVal = 0, finalUnitsRaw = 0, warn = '', isLowBg = false;
+      let unitsFormula = '—', corrBreakdown = '';
+
+      if (icr <= 0) {
+        warn = tr('errZeroPumpIcr');
+      } else {
+        mealUnitsRaw = totalCarbs / icr;
+        finalUnitsRaw = mealUnitsRaw;
+        unitsFormula = isEn
+          ? `Meal Insulin: <span class="num">${totalCarbs.toFixed(1)}g ÷ ${formatNum(icr, 1)} = ${mealUnitsRaw.toFixed(2)} U</span>`
+          : `جرعة الوجبة: <span class="num">${totalCarbs.toFixed(1)} جم ÷ ${formatNum(icr, 1)} = ${mealUnitsRaw.toFixed(2)}</span> وحدة`;
+
+        // Optional BG Correction + IOB
+        if (document.getElementById('meal-include-bg').checked) {
+          const bg = parseFloat(bgInp.value);
+          iobVal = Math.max(0, parseFloat(document.getElementById('meal-iob-now').value) || 0);
+          const lowCut = p.bgUnit === 'mmol' ? 3.9 : 70;
+          if (!isNaN(bg) && bg > 0) {
+            if (bg < lowCut) {
+              isLowBg = true;
+              warn = tr('warnLowBgMeal');
+            } else {
+              if (bg > target) corrUnitsRaw = (bg - target) / isf;
+              finalUnitsRaw = Math.max(0, mealUnitsRaw + corrUnitsRaw - iobVal);
+              corrBreakdown = isEn
+                ? `Meal ${mealUnitsRaw.toFixed(2)} U + Correction ${corrUnitsRaw.toFixed(2)} U − IOB ${iobVal.toFixed(2)} U = Total ${roundUnitsForPump(finalUnitsRaw, pump)} U`
+                : `جرعة الوجبة ${mealUnitsRaw.toFixed(2)} + تصحيح ${corrUnitsRaw.toFixed(2)} − نشط ${iobVal.toFixed(2)} = الإجمالي ${roundUnitsForPump(finalUnitsRaw, pump)} وحدة`;
+              summaryAr += ` • سكر ${bg}`;
+              summaryEn += ` • BG ${bg}`;
+            }
+          }
+        }
+
+        if (!warn) {
+          if (icr < 3) warn = tr('warnStrongRatio');
+          else if (totalCarbs > 150) warn = tr('warnHighCarbs');
+          else if (finalUnitsRaw > 18) warn = tr('warnHighUnits');
+        }
+      }
+
+      const roundedCarbs = Math.round(totalCarbs);
+      const finalUnitsStr = icr > 0 ? roundUnitsForPump(finalUnitsRaw, pump) : (0).toFixed(pump.stepDecimals);
+      const mealUnitsStr = icr > 0 ? roundUnitsForPump(mealUnitsRaw, pump) : (0).toFixed(pump.stepDecimals);
+
+      document.getElementById('meal-res-units').textContent = finalUnitsStr;
+      document.getElementById('meal-res-carbs').textContent = String(roundedCarbs);
+      document.getElementById('meal-res-carbs-exact').textContent = totalCarbs.toFixed(1);
+      document.getElementById('meal-formula-carbs').innerHTML = carbsFormula;
+      document.getElementById('meal-formula-units').innerHTML = unitsFormula;
+      document.getElementById('meal-aid-guide').textContent = tr('aidGuideText', pump.shortName, roundedCarbs, mealUnitsStr);
+
+      const cbEl = document.getElementById('meal-corr-breakdown');
+      cbEl.textContent = corrBreakdown;
+      cbEl.classList.toggle('hidden', !corrBreakdown);
+
+      const wEl = document.getElementById('meal-warning');
+      wEl.textContent = warn;
+      wEl.className = `p-3 rounded-2xl text-xs font-semibold text-center ${isLowBg ? 'tint-error' : 'tint-warning'}`;
+      wEl.classList.toggle('hidden', !warn);
+
+      summaryAr += ` (معامل 1:${formatNum(icr, 1)})`;
+      summaryEn += ` (ICR 1:${formatNum(icr, 1)})`;
+
+      state.lastCalc = {
+        pumpCarbsRounded: roundedCarbs,
+        pumpCarbsExact: Number(totalCarbs.toFixed(1)),
+        deliveredInsulin: Number(finalUnitsStr),
+        pumpIcr: icr,
+        pumpName: pump.shortName,
+        patientName: state.profile.name || '',
+        patientAge: state.profile.age || '',
+        summaryAr,
+        summaryEn
+      };
+    }
+
+    function calculateQuick() {
+      const pump = getPump(), isEn = state.lang === 'en';
+      document.querySelectorAll('.res-pump-name').forEach(el => el.textContent = pump.shortName);
+      const carbs = Math.max(0, parseFloat(document.getElementById('quick-carbs').value) || 0);
+      const icr = parseFloat(document.getElementById('quick-icr').value) || 0;
+      let rawUnits = 0, warn = '', formula = '—';
+
+      if (icr <= 0) {
+        warn = tr('errZeroPumpIcr');
+      } else {
+        rawUnits = carbs / icr;
+        formula = `<span class="num">${formatNum(carbs, 1)} ${tr('gramShort')} ÷ ${formatNum(icr, 1)} = ${rawUnits.toFixed(2)}</span> ${tr('unitLabel')}`;
+        if (icr < 3) warn = tr('warnStrongRatio');
+        else if (carbs > 150) warn = tr('warnHighCarbs');
+        else if (rawUnits > 18) warn = tr('warnHighUnits');
+      }
+
+      const roundedCarbs = Math.round(carbs);
+      const deliv = icr > 0 ? roundUnitsForPump(rawUnits, pump) : (0).toFixed(pump.stepDecimals);
+      document.getElementById('quick-res-units').textContent = deliv;
+      document.getElementById('quick-res-carbs').textContent = String(roundedCarbs);
+      document.getElementById('quick-formula').innerHTML = formula;
+      const wEl = document.getElementById('quick-warning');
+      wEl.textContent = warn;
+      wEl.classList.toggle('hidden', !warn);
+
+      state.lastCalc = {
+        pumpCarbsRounded: roundedCarbs,
+        pumpCarbsExact: Number(carbs.toFixed(1)),
+        deliveredInsulin: Number(deliv),
+        pumpIcr: icr,
+        pumpName: pump.shortName,
+        patientName: state.profile.name || '',
+        patientAge: state.profile.age || '',
+        summaryAr: `كارب مباشر ${formatNum(carbs, 1)} جم (معامل 1:${formatNum(icr, 1)})`,
+        summaryEn: `Quick Carbs ${formatNum(carbs, 1)}g (ICR 1:${formatNum(icr, 1)})`
+      };
     }
 
     function calculateCorrection() {
@@ -2089,7 +2497,6 @@
       const unitLbl = getBgUnitLabel();
       const target = parseFloat(p.targetBg) || (p.bgUnit === 'mmol' ? 6.1 : 110);
       const isf = parseFloat(p.isf) || (p.bgUnit === 'mmol' ? 2.8 : 50);
-      const pumpIcr = getCurrentPumpIcr();
 
       document.getElementById('corr-bg-unit').textContent = unitLbl;
       document.getElementById('corr-bg-now').placeholder = p.bgUnit === 'mmol' ? '10.5' : '180';
@@ -2125,16 +2532,21 @@
         sub.textContent = isEn ? 'No correction dose needed right now.' : 'لا حاجة لجرعة تصحيح حالياً.';
       } else {
         const net = Math.max(0, ((bg - target) / isf) - iob);
-        const eqCarbs = Math.round(net * pumpIcr);
+        const roundedU = roundUnitsForPump(net, pump);
         badge.className = 'inline-flex px-3 py-1 rounded-full tint-warning text-xs font-bold';
         badge.textContent = isEn ? 'Estimated Correction Dose' : 'جرعة التصحيح التقديرية';
-        main.textContent = `${roundUnitsForPump(net, pump)} ${tr('unitLabel')}`;
+        main.textContent = `${roundedU} ${tr('unitLabel')}`;
         sub.textContent = isEn
-          ? `Equivalent to ~${eqCarbs}g carbs at 1:${pumpIcr}. Note: If your pump auto-corrects in Auto Mode (SmartGuard/Control-IQ), do NOT enter manually.`
-          : `تعادل نحو ${eqCarbs} جم كارب بمعامل 1:${pumpIcr}. ملاحظة: إذا كانت مضختك تصحّح تلقائياً (SmartGuard / Control-IQ) فلا تُدخلها يدوياً.`;
+          ? `Formula: ((${bg} − ${target}) ÷ ${isf}) − ${iob} IOB = ${roundedU} U. Note: In AID Auto Mode (SmartGuard / Omnipod 5 / Control-IQ), let your pump handle automatic corrections and never enter fake carbs.`
+          : `الحساب: ((${bg} − ${target}) ÷ ${isf}) − ${iob} نشط = ${roundedU} وحدة. ملاحظة: في الوضع التلقائي (SmartGuard / Omnipod 5 / Control-IQ) تقوم المضخة بالتصحيح التلقائي، ولا يُنصح بإدخال كارب وهمي للتصحيح.`;
       }
     }
 
+    function copyLastDose() {
+      if (!state.lastCalc) return;
+      const u = state.lastCalc.deliveredInsulin;
+      copyText(String(u), state.lang === 'en' ? `Copied ${u} U` : `تم نسخ ${u} وحدة أنسولين`);
+    }
     function copyLastResult() {
       if (!state.lastCalc) return;
       copyText(String(state.lastCalc.pumpCarbsRounded), state.lang === 'en' ? `Copied ${state.lastCalc.pumpCarbsRounded}g` : `تم نسخ ${state.lastCalc.pumpCarbsRounded} جم كارب`);
@@ -2151,7 +2563,7 @@
       if (state.log.length > 80) state.log = state.log.slice(0, 80);
       saveJson(STORAGE_KEYS.log, state.log);
       renderHomeSummary();
-      showToast(state.lang === 'en' ? `Saved ${state.lastCalc.pumpCarbsRounded}g to log ✓` : `تم حفظ ${state.lastCalc.pumpCarbsRounded} جم في السجل ✓`);
+      showToast(state.lang === 'en' ? `Saved ${state.lastCalc.deliveredInsulin}U (${state.lastCalc.pumpCarbsRounded}g) ✓` : `تم حفظ ${state.lastCalc.deliveredInsulin} وحدة (${state.lastCalc.pumpCarbsRounded} جم) في السجل ✓`);
     }
 
     // ==================== FOODS & MEAL PORTION ====================
@@ -2214,11 +2626,23 @@
       state.customFoods.unshift({ id: 'cf_' + Date.now(), catId: 'custom', name: { ar: name, en: name }, pack: { ar: `حصة • ${serving} جم`, en: `Pack • ${serving}g` }, serving, carbs: (packCarbs / serving) * 100, fat: 0, protein: 0, custom: true });
       saveJson(STORAGE_KEYS.customFoods, state.customFoods);
       document.getElementById('cf-name').value = ''; document.getElementById('cf-serving').value = ''; document.getElementById('cf-pack-carbs').value = '';
-      toggleCustomFoodForm(); state.selectedCatId = 'custom'; renderFoodCategories(); renderFoodCatalog();
+      toggleCustomFoodForm(); state.selectedCatId = 'custom'; renderFoodCategories(); renderFoodCatalog(); populateMealFoodSelect();
       showToast(state.lang === 'en' ? `Saved ${name}` : `تم حفظ «${name}»`);
     }
-    function deleteCustomFood(id) { state.customFoods = state.customFoods.filter(f => f.id !== id); saveJson(STORAGE_KEYS.customFoods, state.customFoods); if (!state.customFoods.length && state.selectedCatId === 'custom') state.selectedCatId = 'all'; renderFoodCategories(); renderFoodCatalog(); }
-    function sendSingleFoodToCalc(id) { const f = allFoods().find(x => x.id === id); if (!f) return; const c = Math.round((f.serving * f.carbs) / 100); document.getElementById('input-actual-carbs').value = c; navigate('calc-ratio'); showToast(`${loc(f.name)}: ${c} ${tr('gramShort')}`); }
+    function deleteCustomFood(id) { state.customFoods = state.customFoods.filter(f => f.id !== id); saveJson(STORAGE_KEYS.customFoods, state.customFoods); if (!state.customFoods.length && state.selectedCatId === 'custom') state.selectedCatId = 'all'; renderFoodCategories(); renderFoodCatalog(); populateMealFoodSelect(); }
+    function sendSingleFoodToCalc(id) {
+      const f = allFoods().find(x => x.id === id);
+      if (!f) return;
+      state.selectedMealFoodId = f.id;
+      state.calcMealUsePlate = false;
+      document.getElementById('meal-food-filter').value = '';
+      setMealInputMode('list');
+      populateMealFoodSelect();
+      document.getElementById('meal-food-select').value = f.id;
+      document.getElementById('meal-food-weight').value = f.serving || 100;
+      navigate('calc-meal');
+      showToast(`${loc(f.name)} (${f.serving} ${tr('gramShort')})`);
+    }
     function addFoodById(id) { const f = allFoods().find(x => x.id === id); if (!f) return; addItemToPlate(f); showToast(state.lang === 'en' ? `Added ${loc(f.name)}` : `تمت إضافة ${loc(f.name)} إلى حصة الطعام`); }
     function addItemToPlate(f) {
       const n = typeof f.name === 'object' ? f.name : { ar: f.name, en: f.name };
@@ -2260,9 +2684,9 @@
     function sendMealToCalc(toFpu) {
       const t = getMealTotals();
       if (toFpu) { document.getElementById('fpu-fat').value = Math.round(t.fat); document.getElementById('fpu-protein').value = Math.round(t.protein); navigate('food-fpu'); return; }
-      document.getElementById('input-actual-carbs').value = Number(t.carbs.toFixed(1));
-      navigate('calc-ratio');
-      showToast(state.lang === 'en' ? `Sent ${formatNum(t.carbs, 1)}g` : `تم نقل ${formatNum(t.carbs, 1)} جم إلى الحاسبة`);
+      state.calcMealUsePlate = true;
+      navigate('calc-meal');
+      showToast(state.lang === 'en' ? `Sent ${formatNum(t.carbs, 1)}g to Calculator` : `تم نقل ${formatNum(t.carbs, 1)} جم إلى الحاسبة`);
     }
 
     // ==================== LABEL & FPU ====================
@@ -2287,7 +2711,7 @@
       document.getElementById('lbl-units').textContent = roundUnitsForPump(net / getCurrentPumpIcr(), getPump());
       return Number(net.toFixed(1));
     }
-    function useLabelInCalc() { const c = calcLabel(); document.getElementById('input-actual-carbs').value = c; navigate('calc-ratio'); }
+    function useLabelInCalc() { const c = calcLabel(); document.getElementById('quick-carbs').value = c; navigate('calc-quick'); }
     function addLabelToPlate() {
       const w = Math.max(0, parseFloat(document.getElementById('lbl-weight').value)||0);
       const basis = state.labelBasis === '100g' ? 100 : Math.max(0.1, parseFloat(document.getElementById('lbl-serving').value)||1);
@@ -2323,7 +2747,7 @@
       const c = calcFpu(); if (c <= 0) return;
       state.carriedFpu = c; document.getElementById('fpu-carry-val').textContent = String(c);
       document.getElementById('fpu-carry-box').classList.remove('hidden'); document.getElementById('chk-include-fpu').checked = true;
-      navigate('calc-ratio');
+      navigate('calc-meal');
       showToast(state.lang === 'en' ? `Added ${c}g (FPU)` : `تمت إضافة ${c} جم (FPU)`);
     }
 
@@ -2651,9 +3075,10 @@
       applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark) ? 'dark' : 'light');
 
       const slot = getActiveSlot();
-      document.getElementById('input-pump-icr').value = slot.icr;
-      document.getElementById('input-units-icr').value = slot.icr;
-      document.getElementById('input-desired-icr').value = Math.max(1, Math.round(slot.icr * 0.8 * 2) / 2);
+      document.getElementById('meal-calc-icr').value = slot.icr;
+      document.getElementById('quick-icr').value = slot.icr;
+      const defaultFood = allFoods().find(f => f.id === state.selectedMealFoodId) || allFoods()[0];
+      if (defaultFood) document.getElementById('meal-food-weight').value = defaultFood.serving || 150;
 
       populateInsulinSelect();
       fillMedicalForm();
